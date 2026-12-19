@@ -1,0 +1,355 @@
+// 09 ACCESS。Figma: PC 2:24 / SP 338:11
+// 組み方は 01 HERO と同じ（フレーム .p-access__inner = PC 1440×960 / SP 375×1095 に、calc(N * var(--u)) で絶対配置）。
+// 見出し・行の名前・「約」「分」・分数の数字はアウトライン化された SVG。ライブテキストはリード・各行の説明・注記（縁取りは無い。カンプで確認済み）。
+// PC は右の「表」（枠 + 4 行）、SP は枠の無い 4 行。SP は PC の相似形ではないので、SP は SP の値で書く。
+// 表の枠線（墨 5px・角丸 12px）は枠の内側（カンプで実測）。子は枠の内側から測った位置なので +5px する。枠線は子より前面（::after）。
+
+@use "../global" as *;
+
+.p-access {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-bone;
+}
+
+.p-access__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(1095 * var(--u));
+  }
+}
+
+// ヘッダーの階段の絵（フレームの中に置いて一緒に拡大縮小する）
+.p-access__header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(314 * var(--u));
+
+  @include sp {
+    height: calc(320 * var(--u));
+  }
+}
+
+.p-access__header-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-access__tag {
+  position: absolute;
+  top: calc(43 * var(--u));
+  left: calc(50 * var(--u));
+  width: calc(120 * var(--u));
+
+  @include sp {
+    top: calc(30 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(94 * var(--u));
+  }
+}
+
+.p-access__tag-image,
+.p-access__title-image,
+.p-access__row-name-image,
+.p-access__row-yaku-image,
+.p-access__row-min-image,
+.p-access__row-fun-image {
+  width: 100%;
+  height: auto;
+}
+
+// 見出し（SVG は枠より広い。置く位置は SVG の原点）
+.p-access__title {
+  position: absolute;
+  top: calc(103 * var(--u));
+  left: calc(50 * var(--u));
+  width: calc(935 * var(--u));
+
+  @include sp {
+    top: calc(68.72 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(331 * var(--u));
+  }
+}
+
+.p-access__lead {
+  @include text-lead-access-jp;
+  position: absolute;
+  top: calc(199 * var(--u));
+  left: calc(50 * var(--u));
+  color: $color-text-ink;
+  white-space: nowrap;
+
+  @include sp {
+    top: calc(342 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    white-space: normal;
+  }
+}
+
+// カンプの改行位置（PC のみ）
+.p-access__lead-br {
+  @include sp {
+    display: none;
+  }
+}
+
+.p-access__route {
+  position: absolute;
+  top: calc(316 * var(--u));
+  left: calc(16 * var(--u));
+  width: calc(780 * var(--u));
+  height: calc(613 * var(--u));
+  object-fit: cover;
+
+  @include sp {
+    top: calc(408 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(257 * var(--u));
+  }
+}
+
+// 表（PC）。SP では枠を持たず、行がフレームに直接並ぶ
+.p-access__table {
+  position: absolute;
+  top: calc(325 * var(--u));
+  left: calc(810 * var(--u));
+  box-sizing: border-box;
+  width: calc(609 * var(--u));
+  height: calc(489 * var(--u));
+  background-color: $color-ground-bone;
+  border-radius: calc(12 * var(--u));
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(12 * var(--u));
+    box-shadow: inset 0 0 0 calc(5 * var(--u)) $color-line-ink;
+    content: "";
+    pointer-events: none;
+  }
+
+  @include sp {
+    display: contents;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.p-access__row {
+  position: absolute;
+  left: calc(5 * var(--u));
+  width: calc(599 * var(--u));
+  height: calc(116 * var(--u));
+
+  @include sp {
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(56 * var(--u));
+  }
+}
+
+.p-access__row-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(145 * var(--u));
+  height: calc(116 * var(--u));
+  object-fit: cover;
+
+  @include sp {
+    width: calc(70 * var(--u));
+    height: calc(56 * var(--u));
+  }
+}
+
+// 行の下の罫線（4 行目には無い）
+.p-access__row-rule {
+  position: absolute;
+  top: calc(116 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(5 * var(--u));
+  background-color: $color-line-ink;
+
+  @include sp {
+    top: calc(67 * var(--u));
+    height: calc(3 * var(--u));
+  }
+}
+
+// 名前と分数の間の縦罫（PC のみ）
+.p-access__row-vrule {
+  position: absolute;
+  top: calc(15 * var(--u));
+  left: calc(360 * var(--u));
+  width: calc(3 * var(--u));
+  height: calc(86 * var(--u));
+  background-color: $color-line-ink;
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-access__row-name {
+  position: absolute;
+  top: calc(20 * var(--u));
+  left: calc(171 * var(--u));
+
+  @include sp {
+    left: calc(84 * var(--u));
+  }
+}
+
+.p-access__row-caption {
+  @include text-body-jp-17;
+  position: absolute;
+  top: calc(77 * var(--u));
+  left: calc(172 * var(--u));
+  color: $color-text-ink;
+  white-space: nowrap;
+
+  @include sp {
+    @include text-caption-access-jp;
+    top: calc(40 * var(--u));
+    left: calc(84 * var(--u));
+  }
+}
+
+.p-access__row-yaku {
+  position: absolute;
+  top: calc(42 * var(--u));
+  left: calc(386 * var(--u));
+  width: calc(29 * var(--u));
+
+  @include sp {
+    top: calc(23 * var(--u));
+    left: calc(232 * var(--u));
+    width: calc(15.95 * var(--u));
+  }
+}
+
+.p-access__row-min {
+  position: absolute;
+  top: calc(20 * var(--u));
+  left: calc(420 * var(--u));
+  width: calc(61 * var(--u));
+
+  @include sp {
+    top: calc(11 * var(--u));
+    left: calc(252 * var(--u));
+    width: calc(37.82 * var(--u));
+  }
+}
+
+.p-access__row-fun {
+  position: absolute;
+  top: calc(42 * var(--u));
+  left: calc(495 * var(--u));
+  width: calc(30 * var(--u));
+
+  @include sp {
+    top: calc(23 * var(--u));
+    left: calc(296 * var(--u));
+    width: calc(16.5 * var(--u));
+  }
+}
+
+.p-access__notes {
+  @include text-notes-access-jp;
+  position: absolute;
+  top: calc(826 * var(--u));
+  left: calc(819 * var(--u));
+  color: $color-text-ink;
+  white-space: nowrap;
+
+  @include sp {
+    @include text-notes-jp;
+    top: calc(1023 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    white-space: normal;
+  }
+}
+
+.p-access__row--train {
+  top: calc(5 * var(--u));
+
+  @include sp {
+    top: calc(698 * var(--u));
+  }
+}
+
+.p-access__row-name--train {
+  width: calc(90 * var(--u));
+
+  @include sp {
+    top: calc(5 * var(--u));
+    width: calc(55.8 * var(--u));
+  }
+}
+
+.p-access__row--bus {
+  top: calc(126 * var(--u));
+
+  @include sp {
+    top: calc(776 * var(--u));
+  }
+}
+
+.p-access__row-name--bus {
+  width: calc(169 * var(--u));
+
+  @include sp {
+    top: calc(5 * var(--u));
+    width: calc(104.78 * var(--u));
+  }
+}
+
+.p-access__row--bike {
+  top: calc(247 * var(--u));
+
+  @include sp {
+    top: calc(854 * var(--u));
+  }
+}
+
+.p-access__row-name--bike {
+  width: calc(136 * var(--u));
+
+  @include sp {
+    top: calc(5 * var(--u));
+    width: calc(84.32 * var(--u));
+  }
+}
+
+.p-access__row--walk {
+  top: calc(368 * var(--u));
+
+  @include sp {
+    top: calc(932 * var(--u));
+  }
+}
+
+.p-access__row-name--walk {
+  width: calc(91 * var(--u));
+
+  @include sp {
+    top: calc(5 * var(--u));
+    width: calc(56.42 * var(--u));
+  }
+}

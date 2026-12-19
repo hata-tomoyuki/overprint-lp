@@ -1,0 +1,48 @@
+// 要素セレクタによる全体の指定（destyle.css の上に乗せる土台）。
+
+@use "../global" as *;
+
+// 倍率の単位 --u = 「デザイン上の 1px」が画面で何 px になるか。
+// Figma の px はすべて calc(N * var(--u)) で書く（位置・大きさ・文字サイズ・線）。背景も前面も同じ倍率で動くので、どの幅でもずれない。
+// PC: 幅 1440 を基準に、1920px まで拡大して止める（背景画像が 1536px 幅なので、これ以上は伸ばさない）。768〜1439px は縮む。
+// SP（〜767px）: 幅 375 を基準に、767px まで拡大・縮小する。
+// 100cqw は body の幅（スクロールバーを除いた幅）。100vw だとスクロールバーの分だけ横にはみ出す。
+// cqw が使えない古いブラウザ（Safari 15 以前など）は 100vw に戻す（custom property は単位が分からなくても宣言できてしまい、
+// 使う側で無効になって全部が崩れるので、@supports で出し分ける）
+:root {
+  --u: calc(min(100vw, 1920px) / 1440);
+
+  @include sp {
+    --u: calc(100vw / 375);
+  }
+}
+
+@supports (width: 1cqw) {
+  :root {
+    --u: calc(min(100cqw, 1920px) / 1440);
+
+    @include sp {
+      --u: calc(100cqw / 375);
+    }
+  }
+}
+
+html {
+  color: $color-text-ink;
+  font-family: $font-ja;
+  font-weight: 700;
+  -webkit-text-size-adjust: 100%;
+}
+
+// body を幅の基準（コンテナ）にして、--u の 100cqw を body の幅にする
+body {
+  background-color: $color-ground-bone;
+  container-type: inline-size;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

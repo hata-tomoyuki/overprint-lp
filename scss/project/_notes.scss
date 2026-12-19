@@ -1,0 +1,623 @@
+// 10 NOTES。Figma: PC 2:25 / SP 338:12
+// 組み方は 01 HERO と同じ（フレーム .p-notes__inner = PC 1440×960 / SP 375×1330 に、calc(N * var(--u)) で絶対配置）。
+// PC は全面の絵（階段・人・帯）の上に、SP は上の赤い帯（SVG）と無地の地に、部品を置く。
+// 持ち物の 6 枚・「お願い」の 2 枚の箱は、SP が PC の相似形なので中の長さは PC の値のまま --pu（箱の単位）で書く。
+// 見出し・ラベル・名前・数字はアウトライン化された SVG。ライブテキストは「お願い」の各行だけ（縁取りは無い。カンプで確認済み）。
+// 枠線（持ち物の青 5px・「お願い」の墨 3px・チップ・CHECK の板・FAQ の帯）はすべて枠の内側（カンプで実測）。子は枠の内側から測った位置なので、枠線の分を足してある。
+
+@use "../global" as *;
+
+.p-notes {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-bone;
+}
+
+.p-notes__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(1330 * var(--u));
+  }
+}
+
+// 背景（PC は全面の絵、SP は上の赤い帯）。フレームの中に置いて一緒に拡大縮小する
+.p-notes__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(960 * var(--u));
+  object-fit: cover;
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-notes__band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 100%;
+  height: calc(318 * var(--u));
+
+  @include sp {
+    display: block;
+  }
+}
+
+.p-notes__tag {
+  position: absolute;
+  top: calc(44 * var(--u));
+  left: calc(84 * var(--u));
+  width: calc(83 * var(--u));
+
+  @include sp {
+    top: calc(28 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(70.55 * var(--u));
+  }
+}
+
+.p-notes__title {
+  position: absolute;
+  top: calc(109 * var(--u));
+  left: calc(80 * var(--u));
+  width: calc(499 * var(--u));
+
+  @include sp {
+    top: calc(74 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(250 * var(--u));
+  }
+}
+
+.p-notes__tag-image,
+.p-notes__title-image,
+.p-notes__heading-image,
+.p-notes__badge-image,
+.p-notes__stat-image,
+.p-notes__link-image,
+.p-notes__item-label-image {
+  width: 100%;
+  height: auto;
+}
+
+// SP の「CHECK 01」の板（PC は背景の絵に含まれる）
+.p-notes__check-plate {
+  position: absolute;
+  top: calc(262 * var(--u));
+  left: calc(200 * var(--u));
+  display: none;
+  box-sizing: border-box;
+  width: calc(150 * var(--u));
+  height: calc(62 * var(--u));
+  background-color: $color-ground-acid;
+  border-top-left-radius: calc(26 * var(--u));
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) $color-line-ink;
+
+  @include sp {
+    display: block;
+  }
+}
+
+.p-notes__badge {
+  position: absolute;
+}
+
+.p-notes__badge--check {
+  top: calc(316 * var(--u));
+  left: calc(128 * var(--u));
+  width: calc(76 * var(--u));
+
+  @include sp {
+    top: calc(284 * var(--u));
+    left: calc(216 * var(--u));
+    width: calc(54.72 * var(--u));
+  }
+}
+
+.p-notes__badge--01 {
+  top: calc(310 * var(--u));
+  left: calc(215 * var(--u));
+  width: calc(32 * var(--u));
+
+  @include sp {
+    top: calc(278 * var(--u));
+    left: calc(288 * var(--u));
+    width: calc(23.04 * var(--u));
+  }
+}
+
+.p-notes__heading {
+  position: absolute;
+}
+
+.p-notes__heading--bring {
+  top: calc(232 * var(--u));
+  left: calc(317 * var(--u));
+  width: calc(214 * var(--u));
+
+  @include sp {
+    top: calc(352 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(166.92 * var(--u));
+  }
+}
+
+.p-notes__heading--rules {
+  top: calc(653 * var(--u));
+  left: calc(317 * var(--u));
+  width: calc(91 * var(--u));
+
+  @include sp {
+    top: calc(835 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(70.98 * var(--u));
+  }
+}
+
+.p-notes__items {
+  display: contents;
+}
+
+// 持ち物 1 枚。中の長さは --pu で書く（PC は --pu = --u、SP は --pu = --u × 0.682609）
+.p-notes__item {
+  --pu: var(--u);
+  position: absolute;
+  width: calc(230 * var(--pu));
+  height: calc(166 * var(--pu));
+
+  @include sp {
+    --pu: calc(var(--u) * 0.682609);
+  }
+}
+
+// 下の黄色い板（墨の線は無い）
+.p-notes__item-plate {
+  position: absolute;
+  top: calc(10 * var(--pu));
+  left: calc(10 * var(--pu));
+  width: 100%;
+  height: 100%;
+  background-color: $color-ground-acid;
+
+  @include sp {
+    top: calc(7 * var(--u));
+    left: calc(7 * var(--u));
+  }
+}
+
+.p-notes__item-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  background-color: $color-ground-bone;
+  box-shadow: inset 0 0 0 calc(5 * var(--pu)) $color-ground-ultra;
+}
+
+.p-notes__item-icon {
+  position: absolute;
+  object-fit: contain;
+}
+
+.p-notes__item-label {
+  position: absolute;
+}
+
+// 「お願い」の箱。中の長さは --pu で書く
+.p-notes__rules {
+  --pu: var(--u);
+  position: absolute;
+  top: calc(689 * var(--pu));
+  box-sizing: border-box;
+  height: calc(147 * var(--pu));
+  background-color: $color-ground-bone;
+  box-shadow: inset 0 0 0 calc(3 * var(--pu)) $color-line-ink;
+}
+
+.p-notes__rules--left {
+  left: calc(305 * var(--u));
+  width: calc(396 * var(--pu));
+
+  @include sp {
+    --pu: calc(var(--u) * 0.825758);
+    top: calc(874 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(121.386 * var(--u));
+  }
+}
+
+.p-notes__rules--right {
+  left: calc(718 * var(--u));
+  width: calc(382 * var(--pu));
+
+  @include sp {
+    --pu: calc(var(--u) * 0.856021);
+    top: calc(1010 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(125.835 * var(--u));
+  }
+}
+
+.p-notes__rule {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(48 * var(--pu));
+
+  &:not(:last-child)::after {
+    position: absolute;
+    top: calc(45 * var(--pu));
+    left: 0;
+    width: 100%;
+    height: calc(3 * var(--pu));
+    background-color: $color-line-ink;
+    content: "";
+  }
+}
+
+.p-notes__rule:nth-child(1) {
+  top: calc(3 * var(--pu));
+}
+
+.p-notes__rule:nth-child(2) {
+  top: calc(51 * var(--pu));
+}
+
+.p-notes__rule:nth-child(3) {
+  top: calc(99 * var(--pu));
+}
+
+.p-notes__rule-chip {
+  position: absolute;
+  top: calc(10 * var(--pu));
+  left: calc(16 * var(--pu));
+  box-sizing: border-box;
+  width: calc(25 * var(--pu));
+  height: calc(25 * var(--pu));
+  box-shadow: inset 0 0 0 calc(3 * var(--pu)) $color-line-ink;
+}
+
+.p-notes__rule-chip--signal {
+  background-color: $color-ground-signal;
+}
+
+.p-notes__rule-chip--ultra {
+  background-color: $color-ground-ultra;
+}
+
+.p-notes__rule-chip--plum {
+  background-color: $color-ground-plum;
+}
+
+.p-notes__rule-text {
+  @include text-body-rule-jp;
+  position: absolute;
+  top: calc(13 * var(--pu));
+  left: calc(54 * var(--pu));
+  font-size: calc(17 * var(--pu));
+  color: $color-text-ink;
+  white-space: nowrap;
+
+  // PC はカンプの文字が Figma の位置より 1px 上（SP は一致）
+  @include sp {
+    top: calc(14 * var(--pu));
+  }
+}
+
+// 数字（「6 ITEMS」「6 RULES」）。罫は PC の ITEMS だけ生成り、ほかは墨
+.p-notes__stat-rule {
+  position: absolute;
+  background-color: $color-line-ink;
+}
+
+.p-notes__stat-rule--bone {
+  background-color: $color-line-bone;
+
+  @include sp {
+    background-color: $color-line-ink;
+  }
+}
+
+.p-notes__stat {
+  position: absolute;
+}
+
+// 「よくある質問」
+.p-notes__faq-band {
+  position: absolute;
+  top: calc(1242 * var(--u));
+  left: 0;
+  display: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(88 * var(--u));
+  background-color: $color-ground-ultra;
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) $color-line-ink;
+
+  @include sp {
+    display: block;
+  }
+}
+
+.p-notes__link {
+  position: absolute;
+  top: calc(874 * var(--u));
+  left: calc(575 * var(--u));
+  display: block;
+  width: calc(189 * var(--u));
+
+  @include sp {
+    top: calc(1273 * var(--u));
+    left: calc(94 * var(--u));
+    width: calc(141.75 * var(--u));
+  }
+}
+
+.p-notes__link-arrow {
+  position: absolute;
+  top: calc(7.5254 * var(--u));
+  left: calc(214.5 * var(--u));
+  width: calc(33.0783 * var(--u));
+
+  @include sp {
+    top: calc(5.5191 * var(--u));
+    left: calc(158 * var(--u));
+    width: calc(24.8087 * var(--u));
+  }
+}
+
+.p-notes__item--ticket {
+  top: calc(277 * var(--u));
+  left: calc(315 * var(--u));
+
+  @include sp {
+    top: calc(394.96 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-notes__item-icon--ticket {
+  top: calc(18 * var(--pu));
+  left: calc(41 * var(--pu));
+  width: calc(149 * var(--pu));
+  height: calc(99 * var(--pu));
+}
+
+.p-notes__item-label--ticket {
+  top: calc(123 * var(--pu));
+  left: calc(46.004 * var(--pu));
+  width: calc(137.292 * var(--pu));
+}
+
+.p-notes__item--id {
+  top: calc(277 * var(--u));
+  left: calc(583 * var(--u));
+
+  @include sp {
+    top: calc(394.96 * var(--u));
+    left: calc(194 * var(--u));
+  }
+}
+
+.p-notes__item-icon--id {
+  top: calc(22 * var(--pu));
+  left: calc(49 * var(--pu));
+  width: calc(133 * var(--pu));
+  height: calc(92 * var(--pu));
+}
+
+.p-notes__item-label--id {
+  top: calc(123 * var(--pu));
+  left: calc(56.9985 * var(--pu));
+  width: calc(115.123 * var(--pu));
+}
+
+.p-notes__item--bottle {
+  top: calc(277 * var(--u));
+  left: calc(851 * var(--u));
+
+  @include sp {
+    top: calc(541.96 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-notes__item-icon--bottle {
+  top: calc(11 * var(--pu));
+  left: calc(88 * var(--pu));
+  width: calc(55 * var(--pu));
+  height: calc(109 * var(--pu));
+}
+
+.p-notes__item-label--bottle {
+  top: calc(123 * var(--pu));
+  left: calc(68.9985 * var(--pu));
+  width: calc(91.8031 * var(--pu));
+}
+
+.p-notes__item--towel {
+  top: calc(464 * var(--u));
+  left: calc(315 * var(--u));
+
+  @include sp {
+    top: calc(541.96 * var(--u));
+    left: calc(194 * var(--u));
+  }
+}
+
+.p-notes__item-icon--towel {
+  top: calc(13 * var(--pu));
+  left: calc(51 * var(--pu));
+  width: calc(125 * var(--pu));
+  height: calc(109 * var(--pu));
+}
+
+.p-notes__item-label--towel {
+  top: calc(127 * var(--pu));
+  left: calc(80.9962 * var(--pu));
+  width: calc(67.0676 * var(--pu));
+}
+
+.p-notes__item--rain {
+  top: calc(464 * var(--u));
+  left: calc(583 * var(--u));
+
+  @include sp {
+    top: calc(688.96 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-notes__item-icon--rain {
+  top: calc(11 * var(--pu));
+  left: calc(54 * var(--pu));
+  width: calc(121 * var(--pu));
+  height: calc(110 * var(--pu));
+}
+
+.p-notes__item-label--rain {
+  top: calc(127 * var(--pu));
+  left: calc(92.9977 * var(--pu));
+  width: calc(44.5247 * var(--pu));
+}
+
+.p-notes__item--power {
+  top: calc(464 * var(--u));
+  left: calc(851 * var(--u));
+
+  @include sp {
+    top: calc(688.96 * var(--u));
+    left: calc(194 * var(--u));
+  }
+}
+
+.p-notes__item-icon--power {
+  top: calc(11 * var(--pu));
+  left: calc(60 * var(--pu));
+  width: calc(106 * var(--pu));
+  height: calc(111 * var(--pu));
+}
+
+.p-notes__item-label--power {
+  top: calc(126 * var(--pu));
+  left: calc(46.0025 * var(--pu));
+  width: calc(138.415 * var(--pu));
+}
+
+.p-notes__stat-rule--items-rule-top {
+  top: calc(354 * var(--u));
+  left: calc(1216 * var(--u));
+  width: calc(130 * var(--u));
+  height: calc(4 * var(--u));
+
+  @include sp {
+    top: calc(1164 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(80.6 * var(--u));
+    height: calc(2.48 * var(--u));
+  }
+}
+
+.p-notes__stat-rule--items-rule-bottom {
+  top: calc(426 * var(--u));
+  left: calc(1216 * var(--u));
+  width: calc(130 * var(--u));
+  height: calc(4 * var(--u));
+
+  @include sp {
+    top: calc(1208 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(80.6 * var(--u));
+    height: calc(2.48 * var(--u));
+  }
+}
+
+.p-notes__stat-rule--rules-rule-top {
+  top: calc(751 * var(--u));
+  left: calc(1216 * var(--u));
+  width: calc(130 * var(--u));
+  height: calc(4 * var(--u));
+
+  @include sp {
+    top: calc(1164 * var(--u));
+    left: calc(194 * var(--u));
+    width: calc(80.6 * var(--u));
+    height: calc(2.48 * var(--u));
+  }
+}
+
+.p-notes__stat-rule--rules-rule-bottom {
+  top: calc(826 * var(--u));
+  left: calc(1216 * var(--u));
+  width: calc(130 * var(--u));
+  height: calc(4 * var(--u));
+
+  @include sp {
+    top: calc(1210 * var(--u));
+    left: calc(194 * var(--u));
+    width: calc(80.6 * var(--u));
+    height: calc(2.48 * var(--u));
+  }
+}
+
+.p-notes__stat--items-num {
+  top: calc(367 * var(--u));
+  left: calc(1222 * var(--u));
+  width: calc(25 * var(--u));
+
+  @include sp {
+    top: calc(1172 * var(--u));
+    left: calc(28 * var(--u));
+    width: calc(15.5 * var(--u));
+  }
+}
+
+.p-notes__stat--items-word {
+  top: calc(385 * var(--u));
+  left: calc(1260 * var(--u));
+  width: calc(83 * var(--u));
+
+  @include sp {
+    top: calc(1183 * var(--u));
+    left: calc(51 * var(--u));
+    width: calc(51.46 * var(--u));
+  }
+}
+
+.p-notes__stat--rules-num {
+  top: calc(766 * var(--u));
+  left: calc(1222 * var(--u));
+  width: calc(25 * var(--u));
+
+  @include sp {
+    top: calc(1173 * var(--u));
+    left: calc(198 * var(--u));
+    width: calc(15.5 * var(--u));
+  }
+}
+
+.p-notes__stat--rules-word {
+  top: calc(784 * var(--u));
+  left: calc(1259 * var(--u));
+  width: calc(81 * var(--u));
+
+  @include sp {
+    top: calc(1184 * var(--u));
+    left: calc(221 * var(--u));
+    width: calc(50.22 * var(--u));
+  }
+}

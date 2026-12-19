@@ -1,0 +1,340 @@
+// 08 TICKET。Figma: PC 2:23 / SP 338:10
+// 組み方は 01 HERO と同じ（フレーム .p-ticket__inner = PC 1440×960 / SP 375×1633 に、calc(N * var(--u)) で絶対配置）。
+// カード（3 枚）は SP が PC の 0.807 倍の完全な相似形なので、中の長さは PC の値のまま「カードの単位 --pu」で書く
+// （PC は --pu = --u、SP は --pu = --u × 0.807407）。SVG・PNG も PC のものを SP で使い回す。
+// 見出し・名前・金額・円・リボンの文字はアウトライン化された SVG。ライブテキストは「税込」・説明・注記（縁取りは無い。カンプで確認済み）。
+// 枠線: タグの箱（墨・生成り）はどちらも枠の内側、カードの下の板（赤）の墨の線は枠の外側（どちらもカンプで実測）。
+
+@use "../global" as *;
+
+.p-ticket {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-ultra;
+}
+
+.p-ticket__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(1633 * var(--u));
+  }
+}
+
+// 飾り（PNG）
+.p-ticket__decor {
+  position: absolute;
+  object-fit: cover;
+}
+
+.p-ticket__decor--1 {
+  top: calc(86 * var(--u));
+  left: calc(27 * var(--u));
+  width: calc(77 * var(--u));
+  height: calc(153 * var(--u));
+
+  @include sp {
+    top: calc(168 * var(--u));
+    left: calc(-14 * var(--u));
+    width: calc(42.35 * var(--u));
+    height: calc(84.15 * var(--u));
+  }
+}
+
+.p-ticket__decor--2 {
+  top: calc(45 * var(--u));
+  left: calc(1240 * var(--u));
+  width: calc(170 * var(--u));
+  height: calc(176 * var(--u));
+
+  @include sp {
+    top: calc(26 * var(--u));
+    left: calc(287 * var(--u));
+    width: calc(88.4 * var(--u));
+    height: calc(91.52 * var(--u));
+  }
+}
+
+.p-ticket__decor--4 {
+  top: calc(793 * var(--u));
+  left: 0;
+  width: calc(470 * var(--u));
+  height: calc(167 * var(--u));
+
+  @include sp {
+    top: calc(1527 * var(--u));
+    width: calc(299 * var(--u));
+    height: calc(106 * var(--u));
+  }
+}
+
+// タグ。墨の箱（外）→ 生成りの箱（内）→ 文字の SVG（SVG は枠より広い）
+.p-ticket__tag-box {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.p-ticket__tag-box--outer {
+  top: calc(30 * var(--u));
+  left: calc(131 * var(--u));
+  width: calc(225 * var(--u));
+  height: calc(80 * var(--u));
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) $color-line-ink;
+
+  @include sp {
+    top: calc(26 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(175.5 * var(--u));
+    height: calc(62.4 * var(--u));
+    box-shadow: inset 0 0 0 calc(2.34 * var(--u)) $color-line-ink;
+  }
+}
+
+.p-ticket__tag-box--inner {
+  top: calc(34 * var(--u));
+  left: calc(135 * var(--u));
+  width: calc(217 * var(--u));
+  height: calc(72 * var(--u));
+  box-shadow: inset 0 0 0 calc(4 * var(--u)) $color-line-bone;
+
+  @include sp {
+    top: calc(29 * var(--u));
+    left: calc(27 * var(--u));
+    width: calc(169.26 * var(--u));
+    height: calc(56.16 * var(--u));
+    box-shadow: inset 0 0 0 calc(3.12 * var(--u)) $color-line-bone;
+  }
+}
+
+.p-ticket__tag {
+  position: absolute;
+  top: calc(42 * var(--u));
+  left: calc(151 * var(--u));
+  width: calc(187 * var(--u));
+
+  @include sp {
+    top: calc(35.66 * var(--u));
+    left: calc(39.66 * var(--u));
+    width: calc(145.86 * var(--u));
+  }
+}
+
+.p-ticket__tag-image,
+.p-ticket__title-image,
+.p-ticket__card-name-image,
+.p-ticket__card-price-image,
+.p-ticket__card-yen-image,
+.p-ticket__card-perforation-image,
+.p-ticket__card-ribbon-label-image {
+  width: 100%;
+  height: auto;
+}
+
+.p-ticket__title {
+  position: absolute;
+  top: calc(105.485 * var(--u));
+  left: calc(131 * var(--u));
+  width: calc(1170 * var(--u));
+
+  @include sp {
+    top: calc(108 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(337 * var(--u));
+  }
+}
+
+.p-ticket__list {
+  display: contents;
+}
+
+// カード。中の長さは --pu で書く
+.p-ticket__card {
+  --pu: var(--u);
+  position: absolute;
+  top: calc(330 * var(--u));
+  width: calc(405 * var(--pu));
+  height: calc(416 * var(--pu));
+
+  @include sp {
+    --pu: calc(var(--u) * 0.807407);
+  }
+}
+
+.p-ticket__card--1day {
+  left: calc(50 * var(--u));
+
+  @include sp {
+    top: calc(317 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-ticket__card--2day {
+  left: calc(508 * var(--u));
+
+  @include sp {
+    top: calc(697 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-ticket__card--student {
+  left: calc(966 * var(--u));
+
+  @include sp {
+    top: calc(1077 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+// カードの下の赤い板（墨の線は枠の外側）
+.p-ticket__card-plate {
+  position: absolute;
+  top: calc(24 * var(--pu));
+  left: calc(19 * var(--pu));
+  width: calc(405 * var(--pu));
+  height: calc(416 * var(--pu));
+  background-color: $color-ground-signal;
+  border-radius: calc(16 * var(--pu));
+  box-shadow: 0 0 0 calc(4 * var(--pu)) $color-line-ink;
+}
+
+// チケットの形（SVG は枠より 4px 広い）
+.p-ticket__card-shape {
+  position: absolute;
+  top: calc(-4 * var(--pu));
+  left: calc(-4 * var(--pu));
+  width: calc(413 * var(--pu));
+  max-width: none;
+}
+
+.p-ticket__card-name {
+  position: absolute;
+}
+
+.p-ticket__card-perforation {
+  position: absolute;
+  top: calc(178 * var(--pu));
+  left: calc(35 * var(--pu));
+  width: calc(335 * var(--pu));
+}
+
+.p-ticket__card-price {
+  position: absolute;
+  top: calc(214 * var(--pu));
+  left: calc(35 * var(--pu));
+  width: calc(238 * var(--pu));
+}
+
+.p-ticket__card-yen {
+  position: absolute;
+  top: calc(256 * var(--pu));
+  left: calc(285 * var(--pu));
+  width: calc(45 * var(--pu));
+}
+
+.p-ticket__card-tax {
+  @include text-label-tax-jp;
+  position: absolute;
+  top: calc(262 * var(--pu));
+  left: calc(346 * var(--pu));
+  font-size: calc(26 * var(--pu));
+  color: $color-text-ink;
+  white-space: nowrap;
+}
+
+.p-ticket__card-rule {
+  position: absolute;
+  top: calc(344 * var(--pu));
+  left: calc(35 * var(--pu));
+  width: calc(335 * var(--pu));
+  height: calc(5 * var(--pu));
+  background-color: $color-ground-plum;
+}
+
+.p-ticket__card-caption {
+  @include text-body-jp-17;
+  position: absolute;
+  top: calc(367 * var(--pu));
+  left: calc(15 * var(--pu));
+  width: calc(375 * var(--pu));
+  font-size: calc(17 * var(--pu));
+  color: $color-text-ink;
+  text-align: center;
+  white-space: nowrap;
+}
+
+// 「おすすめ」のリボン（2 日券のみ）
+.p-ticket__card-ribbon {
+  position: absolute;
+  top: calc(-5 * var(--pu));
+  left: calc(19 * var(--pu));
+  width: calc(367 * var(--pu));
+  height: calc(77 * var(--pu));
+  object-fit: cover;
+}
+
+.p-ticket__card-ribbon-label {
+  position: absolute;
+  top: calc(8 * var(--pu));
+  left: calc(123 * var(--pu));
+  width: calc(160 * var(--pu));
+}
+
+// 注記
+.p-ticket__notes-rule {
+  position: absolute;
+  top: calc(803 * var(--u));
+  left: calc(785 * var(--u));
+  width: calc(3 * var(--u));
+  height: calc(78 * var(--u));
+  background-color: $color-line-bone;
+
+  @include sp {
+    top: calc(1461 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(3 * var(--u));
+    height: calc(66 * var(--u));
+    background-color: $color-ground-signal;
+  }
+}
+
+.p-ticket__notes {
+  @include text-notes-ticket-jp;
+  position: absolute;
+  top: calc(795 * var(--u));
+  left: calc(800 * var(--u));
+  color: $color-text-bone;
+  white-space: nowrap;
+
+  @include sp {
+    @include text-notes-jp;
+    top: calc(1461 * var(--u));
+    left: calc(46 * var(--u));
+    width: calc(305 * var(--u));
+    white-space: normal;
+  }
+}
+
+.p-ticket__card-name--1day {
+  top: calc(39 * var(--pu));
+  left: calc(82 * var(--pu));
+  width: calc(242 * var(--pu));
+}
+
+.p-ticket__card-name--2day {
+  top: calc(66 * var(--pu));
+  left: calc(93 * var(--pu));
+  width: calc(220 * var(--pu));
+}
+
+.p-ticket__card-name--student {
+  top: calc(57 * var(--pu));
+  left: calc(42 * var(--pu));
+  width: calc(322 * var(--pu));
+}

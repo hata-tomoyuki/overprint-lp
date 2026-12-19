@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="213" height="67" viewBox="0 0 213 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="footer / sns">
+<circle id="sns 1" cx="33.5" cy="33.5" r="32" stroke-width="3" stroke="#14121F"/>
+<circle id="sns 2" cx="106.5" cy="33.5" r="32" stroke-width="3" stroke="#14121F"/>
+<circle id="sns 3" cx="179.5" cy="33.5" r="32" stroke-width="3" stroke="#14121F"/>
+<rect id="wave bar" x="16.5" y="28.5" width="4" height="11" rx="2" fill="#14121F"/>
+<rect id="wave bar_2" x="23.5" y="22.5" width="4" height="23" rx="2" fill="#14121F"/>
+<rect id="wave bar_3" x="30.5" y="15.5" width="4" height="37" rx="2" fill="#14121F"/>
+<rect id="wave bar_4" x="38.5" y="23.5" width="4" height="21" rx="2" fill="#14121F"/>
+<rect id="wave bar_5" x="45.5" y="28.5" width="4" height="11" rx="2" fill="#14121F"/>
+<path id="icon / play" d="M96.4 17.2L98.3 50L120.8 32.2L96.4 17.2Z" fill="#14121F"/>
+<path id="icon / bolt" d="M189.3 16.3L167.7 26.6V29.4L177.1 30.3L169.6 50.9L191.1 41.6L181.7 36.9L189.3 16.3Z" fill="#14121F"/>
+</g>
+</svg>

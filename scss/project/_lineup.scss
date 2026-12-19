@@ -1,0 +1,649 @@
+// 03 LINEUP。Figma: PC 2:18 / SP 338:5
+// 組み方は 01 HERO と同じ（フレーム .p-lineup__inner = PC 1440×960 / SP 375×1489 に、すべて calc(N * var(--u)) で絶対配置）。
+// 座標は Figma の値のまま。SVG は線の太さの分だけ Figma の枠より外に広いので、SVG の原点（枠 − 余白）と SVG の実寸で置いている。
+// 名前・見出しは Figma でアウトライン化された SVG。ライブテキストはチップの名前（c-chip）と注記。
+// 注記の文字には黒い縁取りがある（Figma のコード出力には出ない。カンプ画像で実測）。
+// SP に無い飾り（右上・左下・楔・区切り）は display: none（画像は loading="lazy" なので SP では読み込まれない）。
+
+@use "../global" as *;
+
+.p-lineup {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-signal;
+}
+
+.p-lineup__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(1489 * var(--u));
+  }
+}
+
+// デコ（Figma の枠どおり。object-fit: cover）
+.p-lineup__decor {
+  position: absolute;
+  object-fit: cover;
+}
+
+.p-lineup__decor--top-left {
+  top: calc(0 * var(--u));
+  left: calc(0 * var(--u));
+  width: calc(417 * var(--u));
+  height: calc(242 * var(--u));
+
+  @include sp {
+    top: calc(0 * var(--u));
+    left: calc(0 * var(--u));
+    width: calc(125.1 * var(--u));
+    height: calc(72.6 * var(--u));
+  }
+}
+
+.p-lineup__decor--top-right {
+  top: calc(0 * var(--u));
+  left: calc(1015 * var(--u));
+  width: calc(425 * var(--u));
+  height: calc(242 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-lineup__decor--bottom-left {
+  top: calc(690 * var(--u));
+  left: calc(5 * var(--u));
+  width: calc(169 * var(--u));
+  height: calc(241 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-lineup__decor--bottom-right {
+  top: calc(690 * var(--u));
+  left: calc(1266 * var(--u));
+  width: calc(169 * var(--u));
+  height: calc(241 * var(--u));
+
+  @include sp {
+    top: calc(1339.58 * var(--u));
+    left: calc(270.22 * var(--u));
+    width: calc(104.78 * var(--u));
+    height: calc(149.42 * var(--u));
+  }
+}
+
+// バッジ（枠の中に PNG と文字の SVG）
+
+.p-lineup__badge {
+  top: calc(22 * var(--u));
+  left: calc(416.5 * var(--u));
+  width: calc(607 * var(--u));
+  height: calc(82 * var(--u));
+  position: absolute;
+
+  @include sp {
+    top: calc(26 * var(--u));
+    left: calc(66 * var(--u));
+    width: calc(242.8 * var(--u));
+    height: calc(32.8 * var(--u));
+  }
+}
+
+.p-lineup__badge-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-lineup__badge-label {
+  position: absolute;
+  top: calc(14.999 * var(--u));
+  left: calc(207.005 * var(--u));
+  width: calc(192 * var(--u));
+  max-width: none;
+
+  @include sp {
+    top: calc(6 * var(--u));
+    left: calc(82.802 * var(--u));
+    width: calc(76.8 * var(--u));
+  }
+}
+
+// 見出し（PC は Figma の 1 枚、SP は 2 行 × 3 枚を 1 枚の SVG にまとめた）
+
+.p-lineup__title {
+  top: calc(98.81 * var(--u));
+  left: calc(85.277 * var(--u));
+  width: calc(1258.2 * var(--u));
+  position: absolute;
+
+  @include sp {
+    top: calc(78.8 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(345 * var(--u));
+  }
+}
+
+.p-lineup__title-image {
+  width: 100%;
+  height: auto;
+}
+
+// 罫線（棒 + 点を 1 枚の SVG にした。PC は 2 本で棒の位置が 1px 違う）
+
+.p-lineup__rule--first {
+  top: calc(292 * var(--u));
+  left: calc(16 * var(--u));
+  width: calc(1408 * var(--u));
+
+  @include sp {
+    top: calc(270.36 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(331 * var(--u));
+  }
+}
+
+.p-lineup__rule--second {
+  top: calc(491 * var(--u));
+  left: calc(16 * var(--u));
+  width: calc(1408 * var(--u));
+
+  @include sp {
+    top: calc(708.46 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(331 * var(--u));
+  }
+}
+
+.p-lineup__rule {
+  position: absolute;
+}
+
+.p-lineup__rule-image {
+  width: 100%;
+  height: auto;
+}
+
+// 名前（アウトライン化された SVG。画像のサイズは SVG の実寸）
+.p-lineup__name {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.p-lineup__name--nightmetro {
+  top: calc(307.382 * var(--u));
+  left: calc(26.805 * var(--u));
+  width: calc(356.196 * var(--u));
+
+  @include sp {
+    top: calc(287.685 * var(--u));
+    left: calc(15.335 * var(--u));
+    width: calc(335.666 * var(--u));
+  }
+}
+
+.p-lineup__name--float {
+  top: calc(330 * var(--u));
+  left: calc(425.994 * var(--u));
+  width: calc(404 * var(--u));
+
+  @include sp {
+    top: calc(457.96 * var(--u));
+    left: calc(16.544 * var(--u));
+    width: calc(334.451 * var(--u));
+  }
+}
+
+.p-lineup__name--shinonome {
+  top: calc(312.312 * var(--u));
+  left: calc(870.934 * var(--u));
+  width: calc(533.089 * var(--u));
+
+  @include sp {
+    top: calc(581.912 * var(--u));
+    left: calc(17.068 * var(--u));
+    width: calc(333.947 * var(--u));
+  }
+}
+
+.p-lineup__name--kujira {
+  top: calc(507.797 * var(--u));
+  left: calc(101.316 * var(--u));
+  width: calc(194.192 * var(--u));
+
+  @include sp {
+    top: calc(741.547 * var(--u));
+    left: calc(20.235 * var(--u));
+    width: calc(89.328 * var(--u));
+  }
+}
+
+.p-lineup__name--moss {
+  top: calc(527.497 * var(--u));
+  left: calc(327.506 * var(--u));
+  width: calc(255 * var(--u));
+
+  @include sp {
+    top: calc(746.239 * var(--u));
+    left: calc(118.343 * var(--u));
+    width: calc(117.3 * var(--u));
+  }
+}
+
+.p-lineup__name--jushichiji {
+  top: calc(515.81 * var(--u));
+  left: calc(614.504 * var(--u));
+  width: calc(227 * var(--u));
+
+  @include sp {
+    top: calc(745.002 * var(--u));
+    left: calc(244.422 * var(--u));
+    width: calc(104.42 * var(--u));
+  }
+}
+
+.p-lineup__name--neon {
+  top: calc(527.497 * var(--u));
+  left: calc(873.494 * var(--u));
+  width: calc(228 * var(--u));
+
+  @include sp {
+    top: calc(811.759 * var(--u));
+    left: calc(74.777 * var(--u));
+    width: calc(104.88 * var(--u));
+  }
+}
+
+.p-lineup__name--wangan {
+  top: calc(505.977 * var(--u));
+  left: calc(1132.919 * var(--u));
+  width: calc(197.583 * var(--u));
+
+  @include sp {
+    top: calc(806.689 * var(--u));
+    left: calc(188.173 * var(--u));
+    width: calc(90.888 * var(--u));
+  }
+}
+
+// 区切り（見た目は c-sep-bar。位置だけここで決める。SP には無い）
+.p-lineup__sep {
+  position: absolute;
+}
+
+.p-lineup__sep--headliner-1 {
+  top: calc(344.5 * var(--u));
+  left: calc(400 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-lineup__sep--headliner-2 {
+  top: calc(344.5 * var(--u));
+  left: calc(847 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-lineup__sep--second-1 {
+  top: calc(539 * var(--u));
+  left: calc(308.5 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-lineup__sep--second-2 {
+  top: calc(539 * var(--u));
+  left: calc(595.5 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-lineup__sep--second-3 {
+  top: calc(539 * var(--u));
+  left: calc(854.5 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-lineup__sep--second-4 {
+  top: calc(539 * var(--u));
+  left: calc(1114.5 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}
+
+// チップ（見た目は c-chip。位置と幅だけここで決める。PC は幅が名前ごとに違う）
+.p-lineup__chip {
+  position: absolute;
+}
+
+.p-lineup__chip--hare {
+  top: calc(647 * var(--u));
+  left: calc(43.5 * var(--u));
+  width: calc(210 * var(--u));
+
+  @include sp {
+    top: calc(891 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+.p-lineup__chip--blue-tarp {
+  top: calc(647 * var(--u));
+  left: calc(269.5 * var(--u));
+  width: calc(212 * var(--u));
+
+  @include sp {
+    top: calc(891 * var(--u));
+    left: calc(194 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+.p-lineup__chip--mitsuki {
+  top: calc(647 * var(--u));
+  left: calc(497.5 * var(--u));
+  width: calc(183 * var(--u));
+
+  @include sp {
+    top: calc(975 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+.p-lineup__chip--tide-machine {
+  top: calc(647 * var(--u));
+  left: calc(696.5 * var(--u));
+  width: calc(265 * var(--u));
+  color: $color-text-bone;
+
+  @include sp {
+    top: calc(975 * var(--u));
+    left: calc(194 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+.p-lineup__chip--hikarigoke {
+  top: calc(647 * var(--u));
+  left: calc(977.5 * var(--u));
+  width: calc(183 * var(--u));
+
+  @include sp {
+    top: calc(1059 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+.p-lineup__chip--slow-boat {
+  top: calc(647 * var(--u));
+  left: calc(1176.5 * var(--u));
+  width: calc(220 * var(--u));
+
+  @include sp {
+    top: calc(1059 * var(--u));
+    left: calc(194 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+.p-lineup__chip--kiosk-radio {
+  top: calc(740 * var(--u));
+  left: calc(267.5 * var(--u));
+  width: calc(245 * var(--u));
+
+  @include sp {
+    top: calc(1143 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+.p-lineup__chip--kujira-za {
+  top: calc(740 * var(--u));
+  left: calc(528.5 * var(--u));
+  width: calc(156 * var(--u));
+
+  @include sp {
+    top: calc(1143 * var(--u));
+    left: calc(194 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+.p-lineup__chip--yogisha {
+  top: calc(740 * var(--u));
+  left: calc(700.5 * var(--u));
+  width: calc(210 * var(--u));
+
+  @include sp {
+    top: calc(1227 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+.p-lineup__chip--paper-moon {
+  top: calc(740 * var(--u));
+  left: calc(926.5 * var(--u));
+  width: calc(246 * var(--u));
+
+  @include sp {
+    top: calc(1227 * var(--u));
+    left: calc(194 * var(--u));
+    width: calc(157 * var(--u));
+  }
+}
+
+// 注記（青い箱 + 紫の影板。枠線は Figma では枠の外側に描かれる（カンプで実測）ので、box-shadow で枠の外へ描く。border だと枠の内側に食い込み、位置と大きさがずれる）
+
+.p-lineup__note {
+  position: absolute;
+  top: calc(844 * var(--u));
+  left: calc(140 * var(--u));
+  width: calc(519 * var(--u));
+  height: calc(87 * var(--u));
+
+  @include sp {
+    top: calc(1325 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(54.815 * var(--u));
+  }
+}
+
+.p-lineup__note-plate {
+  position: absolute;
+  top: calc(9 * var(--u));
+  left: calc(9 * var(--u));
+  box-sizing: border-box;
+  width: calc(510 * var(--u));
+  height: calc(78 * var(--u));
+  background-color: $color-ground-plum;
+  box-shadow: 0 0 0 calc(5 * var(--u)) $color-line-ink;
+
+  @include sp {
+    top: calc(5.67 * var(--u));
+    left: calc(5.67 * var(--u));
+    width: calc(321.329 * var(--u));
+    height: calc(49.145 * var(--u));
+    box-shadow: 0 0 0 calc(3.15 * var(--u)) $color-line-ink;
+  }
+}
+
+.p-lineup__note-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(510 * var(--u));
+  height: calc(78 * var(--u));
+  padding-left: calc(20 * var(--u));
+  gap: calc(16 * var(--u));
+  background-color: $color-ground-ultra;
+  box-shadow: 0 0 0 calc(5 * var(--u)) $color-line-ink;
+
+  @include sp {
+    width: calc(321.329 * var(--u));
+    height: calc(49.145 * var(--u));
+    padding-left: calc(12.601 * var(--u));
+    gap: calc(10.081 * var(--u));
+    box-shadow: 0 0 0 calc(3.15 * var(--u)) $color-line-ink;
+  }
+}
+
+// 星の SVG は 38×38 の枠より外へ 11.81px はみ出す（PC。SP は 0.63 倍）
+.p-lineup__note-star {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+
+  @include sp {
+    width: calc(23.942 * var(--u));
+    height: calc(23.942 * var(--u));
+  }
+}
+
+.p-lineup__note-star-image {
+  position: absolute;
+  top: calc(-11.81 * var(--u));
+  left: calc(-11.81 * var(--u));
+  width: calc(61.62 * var(--u));
+  max-width: none;
+  height: auto;
+
+  @include sp {
+    top: calc(-7.44 * var(--u));
+    left: calc(-7.44 * var(--u));
+    width: calc(38.82 * var(--u));
+  }
+}
+
+.p-lineup__note-text {
+  @include text-notes-lineup-jp;
+  // Figma のテキストの色は #f8f4ea（ground/bone と同じ値）
+  color: $color-ground-bone;
+  white-space: nowrap;
+  // 文字の外側の黒い縁取り（カンプで実測。text-stroke は線の中心が輪郭に乗るので、外側の幅の 2 倍を指定する）
+  -webkit-text-stroke: calc(6 * var(--u)) $color-line-ink;
+  paint-order: stroke fill;
+
+  @include sp {
+    -webkit-text-stroke-width: calc(3.8 * var(--u));
+  }
+}
+
+// リンク（背景 PNG + 文字の SVG + 矢印 PNG。文字は Figma の「文字の影板」と「文字」を 1 枚の SVG にまとめた）
+
+.p-lineup__link {
+  position: absolute;
+  top: calc(833 * var(--u));
+  left: calc(765 * var(--u));
+  display: block;
+  width: calc(580 * var(--u));
+  height: calc(109 * var(--u));
+
+  @include sp {
+    top: calc(1400 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(61.453 * var(--u));
+  }
+}
+
+.p-lineup__link-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-lineup__link-label {
+  position: absolute;
+  top: calc(4.47 * var(--u));
+  left: calc(87.018 * var(--u));
+  width: calc(314.98 * var(--u));
+  max-width: none;
+  height: auto;
+
+  @include sp {
+    top: calc(2.515 * var(--u));
+    left: calc(49.059 * var(--u));
+    width: calc(177.584 * var(--u));
+  }
+}
+
+.p-lineup__link-chevron {
+  position: absolute;
+  top: calc(28 * var(--u));
+  left: calc(482 * var(--u));
+  width: calc(58 * var(--u));
+  height: calc(54 * var(--u));
+  object-fit: cover;
+
+  @include sp {
+    top: calc(15.79 * var(--u));
+    left: calc(271.75 * var(--u));
+    width: calc(32.7 * var(--u));
+    height: calc(30.445 * var(--u));
+  }
+}
+
+// 楔（左右の飾り。PC のみ。SVG は枠より 3〜4px 外へはみ出す）
+.p-lineup__wedge {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.p-lineup__wedge--left {
+  top: calc(473.762 * var(--u));
+  left: calc(-3.141 * var(--u));
+  width: calc(107.281 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-lineup__wedge--right {
+  top: calc(473.762 * var(--u));
+  left: calc(1335.859 * var(--u));
+  width: calc(107.281 * var(--u));
+
+  @include sp {
+    display: none;
+  }
+}

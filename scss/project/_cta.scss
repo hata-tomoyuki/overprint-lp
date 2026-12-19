@@ -1,0 +1,233 @@
+// 11 CTA。Figma: PC 2:26 / SP 338:13（フッターを含む。フッターは layout/_footer.scss）
+// 組み方は 01 HERO と同じ（フレーム .p-cta__inner = PC 1440×960 / SP 375×918 に、calc(N * var(--u)) で絶対配置）。
+// 見出し・ボタン・フッターの文字はアウトライン化された SVG。SP のリード文だけライブテキスト（黒の縁取りつき。カンプで確認）。
+// ボタンの下の板（青）の墨の線は板の外側（カンプで実測）。
+
+@use "../global" as *;
+
+.p-cta {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-signal;
+}
+
+.p-cta__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(918 * var(--u));
+  }
+}
+
+.p-cta__decor-image,
+.p-cta__reg-mark-image,
+.p-cta__title-image,
+.p-cta__lead-image,
+.p-cta__btn-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.p-cta__decor-image {
+  object-fit: cover;
+}
+
+.p-cta__decor--1 {
+  position: absolute;
+  top: calc(258 * var(--u));
+  left: calc(0 * var(--u));
+  width: calc(319 * var(--u));
+  height: calc(457 * var(--u));
+
+  @include sp {
+    top: calc(672 * var(--u));
+    left: calc(-26 * var(--u));
+    width: calc(143.55 * var(--u));
+    height: calc(205.65 * var(--u));
+  }
+}
+
+.p-cta__decor--2 {
+  position: absolute;
+  top: calc(313 * var(--u));
+  left: calc(1076 * var(--u));
+  width: calc(364 * var(--u));
+  height: calc(400 * var(--u));
+
+  @include sp {
+    top: calc(40 * var(--u));
+    left: calc(232 * var(--u));
+    width: calc(152.88 * var(--u));
+    height: calc(168 * var(--u));
+  }
+}
+
+.p-cta__reg-mark--tl {
+  position: absolute;
+  top: calc(20 * var(--u));
+  left: calc(17 * var(--u));
+  width: calc(50 * var(--u));
+  height: calc(52 * var(--u));
+
+  @include sp {
+    top: calc(10 * var(--u));
+    left: calc(10 * var(--u));
+    width: calc(33 * var(--u));
+    height: calc(34.32 * var(--u));
+  }
+}
+
+.p-cta__reg-mark--tr {
+  position: absolute;
+  top: calc(20 * var(--u));
+  left: calc(1372 * var(--u));
+  width: calc(50 * var(--u));
+  height: calc(52 * var(--u));
+
+  @include sp {
+    top: calc(10 * var(--u));
+    left: calc(331 * var(--u));
+    width: calc(33 * var(--u));
+    height: calc(34.32 * var(--u));
+  }
+}
+
+.p-cta__reg-mark--bl {
+  position: absolute;
+  top: calc(884 * var(--u));
+  left: calc(17 * var(--u));
+  width: calc(50 * var(--u));
+  height: calc(52 * var(--u));
+
+  @include sp {
+    top: calc(874 * var(--u));
+    left: calc(10 * var(--u));
+    width: calc(33 * var(--u));
+    height: calc(34.32 * var(--u));
+  }
+}
+
+.p-cta__reg-mark--br {
+  position: absolute;
+  top: calc(884 * var(--u));
+  left: calc(1372 * var(--u));
+  width: calc(50 * var(--u));
+  height: calc(52 * var(--u));
+
+  @include sp {
+    top: calc(874 * var(--u));
+    left: calc(331 * var(--u));
+    width: calc(33 * var(--u));
+    height: calc(34.32 * var(--u));
+  }
+}
+
+.p-cta__title {
+  position: absolute;
+  top: calc(108 * var(--u));
+  left: calc(105 * var(--u));
+  width: calc(1294 * var(--u));
+  height: calc(224 * var(--u));
+  margin: 0;
+
+  @include sp {
+    top: calc(89 * var(--u));
+    left: calc(21 * var(--u));
+    width: calc(343 * var(--u));
+    height: calc(173.965 * var(--u));
+  }
+}
+
+.p-cta__lead {
+  position: absolute;
+  top: calc(364 * var(--u));
+  left: calc(358 * var(--u));
+  width: calc(711 * var(--u));
+  height: calc(101.0003 * var(--u));
+  margin: 0;
+
+  @include sp {
+    top: calc(288 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+  }
+}
+
+
+// SP のリード文（ライブテキスト）。PC は SVG（上の画像）
+.p-cta__lead-image {
+  @include sp {
+    display: none;
+  }
+}
+
+.p-cta__lead-text {
+  display: none;
+
+  @include sp {
+    @include text-lead-cta-jp;
+    display: block;
+    color: $color-text-bone;
+    // 黒い縁取りは文字の外側に約 1.5px（text-stroke は線の中心が輪郭に乗るので 2 倍を指定し、線を字の下に回す）
+    -webkit-text-stroke: calc(3 * var(--u)) $color-line-ink;
+    paint-order: stroke fill;
+  }
+}
+
+.p-cta__btn {
+  position: absolute;
+  top: calc(506 * var(--u));
+  left: calc(457 * var(--u));
+  width: calc(524 * var(--u));
+  height: calc(130 * var(--u));
+  display: block;
+
+  @include sp {
+    top: calc(394 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(62 * var(--u));
+  }
+}
+
+
+// ボタンの下の板（青）。墨の線は板の外側
+.p-cta__btn-plate {
+  position: absolute;
+  top: calc(17 * var(--u));
+  left: calc(15 * var(--u));
+  width: 100%;
+  height: 100%;
+  background-color: $color-ground-ultra;
+  border-radius: calc(24 * var(--u));
+  box-shadow: 0 0 0 calc(4 * var(--u)) $color-line-ink;
+
+  @include sp {
+    top: calc(11 * var(--u));
+    left: calc(10 * var(--u));
+    border-radius: calc(16 * var(--u));
+    box-shadow: 0 0 0 calc(3 * var(--u)) $color-line-ink;
+  }
+}
+
+// ボタン本体の SVG は線の分だけ枠より外に広い
+.p-cta__btn-image {
+  position: absolute;
+  top: calc(-4 * var(--u));
+  left: calc(-4 * var(--u));
+  width: calc(532 * var(--u));
+  max-width: none;
+  height: auto;
+
+  @include sp {
+    top: calc(-3 * var(--u));
+    left: calc(-3 * var(--u));
+    width: calc(333 * var(--u));
+  }
+}

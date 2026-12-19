@@ -1,0 +1,35 @@
+// 03 LINEUP の出演者どうしの区切り（縦棒 + 点。Figma: PC / Sep bar 439:206）
+// L はヘッドライナーの行、S は下の段。SVG は点と枠線がはみ出す分だけ枠より大きいので、
+// 枠（Figma のサイズ）を基準に置き、画像だけを外へはみ出させる。
+
+@use "../global" as *;
+
+.c-sep-bar {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(18 * var(--u));
+  height: calc(120 * var(--u));
+}
+
+.c-sep-bar--small {
+  width: calc(13 * var(--u));
+  height: calc(84 * var(--u));
+}
+
+.c-sep-bar__image {
+  position: absolute;
+  // Figma: inset -2.92% -44.44% -3.75% -44.44%（L）→ 34×128 の SVG
+  top: calc(-3.5 * var(--u));
+  left: calc(-8 * var(--u));
+  width: calc(34 * var(--u));
+  max-width: none;
+  height: calc(128 * var(--u));
+}
+
+.c-sep-bar__image--small {
+  // Figma: inset -3.57% -53.85% -5.95% -53.85%（S）→ 27×92 の SVG
+  top: calc(-3 * var(--u));
+  left: calc(-7 * var(--u));
+  width: calc(27 * var(--u));
+  height: calc(92 * var(--u));
+}

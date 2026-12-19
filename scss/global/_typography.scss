@@ -1,0 +1,447 @@
+// Figma のテキストスタイル 1つ = mixin 1つ。名前は Figma のスタイル名（PC/○○・SP/○○ の ○○）を小文字・ハイフンにしたもの。
+// PC の値を基本に、Figma の「SP/同名スタイル」と違う値だけ @include sp で上書きしている。
+// 換算（get_design_context の出力で確認済み 2026-11-07）:
+//   line-height: Figma の 100 は「自動」→ normal。4 未満は倍率のまま。それ以外は px → calc(行送り px / 文字 px) で単位なしにする
+//   letter-spacing: Figma の % → ÷100 で em（例: 4 → 0.04em）
+//   font-size: Figma の端数は小数第 2 位まで（例: 11.971 → 11.97px）
+//   font-size は px ではなく calc(N * var(--u))（--u は foundation/_base.scss の倍率の単位。幅に合わせて文字も拡大・縮小する）
+// ⚠ このファイルは .claude/rules/design-tokens-overprint.md の表と一致させる。値を変えるときは両方直す。
+
+@use "variables" as *;
+@use "mixins" as *;
+
+// PC/Lead/Hero JP ／ SP/Lead/Hero JP
+@mixin text-lead-hero-jp {
+  font-family: $font-ja;
+  font-size: calc(23.5 * var(--u));
+  font-weight: 700;
+  line-height: calc(42 / 23.5);
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(16 * var(--u));
+    line-height: calc(27 / 16);
+  }
+}
+
+// PC/Label/Section EN
+@mixin text-label-section-en {
+  font-family: $font-en;
+  font-size: calc(24 * var(--u));
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+// PC/Lead/About JP
+@mixin text-lead-about-jp {
+  font-family: $font-ja;
+  font-size: calc(19.5 * var(--u));
+  font-weight: 700;
+  line-height: calc(39 / 19.5);
+  letter-spacing: 0;
+}
+
+// PC/Heading/Stat JP ／ SP/Heading/Stat JP
+@mixin text-heading-stat-jp {
+  font-family: $font-ja;
+  font-size: calc(25.5 * var(--u));
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(14 * var(--u));
+  }
+}
+
+// PC/Display/Act JP ／ SP/Display/Act JP
+@mixin text-display-act-jp {
+  font-family: $font-display;
+  font-size: calc(27 * var(--u));
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(17 * var(--u));
+  }
+}
+
+// PC/Display/Act EN ／ SP/Display/Act EN
+@mixin text-display-act-en {
+  font-family: $font-en;
+  font-size: calc(27 * var(--u));
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(17 * var(--u));
+  }
+}
+
+// PC/Notes/Lineup JP ／ SP/Notes/Lineup JP
+@mixin text-notes-lineup-jp {
+  font-family: $font-ja;
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.01em;
+
+  @include sp {
+    font-size: calc(11.97 * var(--u));
+  }
+}
+
+// PC/Display/Date EN ／ SP/Display/Date EN
+@mixin text-display-date-en {
+  font-family: $font-en;
+  font-size: calc(40 * var(--u));
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(32 * var(--u));
+  }
+}
+
+// PC/Label/Weekday EN ／ SP/Label/Weekday EN
+@mixin text-label-weekday-en {
+  font-family: $font-en;
+  font-size: calc(22 * var(--u));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+
+  @include sp {
+    font-size: calc(17.6 * var(--u));
+  }
+}
+
+// PC/Data/Hour EN
+@mixin text-data-hour-en {
+  font-family: $font-en;
+  font-size: calc(22 * var(--u));
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+}
+
+// PC/Label/Stage EN
+@mixin text-label-stage-en {
+  font-family: $font-en;
+  font-size: calc(20 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+}
+
+// PC/Label/Open EN ／ SP/Label/Open EN
+@mixin text-label-open-en {
+  font-family: $font-en;
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+// PC/Data/Act JP ／ SP/Data/Act JP
+@mixin text-data-act-jp {
+  font-family: $font-ja;
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(12 * var(--u));
+    line-height: normal;
+  }
+}
+
+// PC/Data/Genre EN ／ SP/Data/Genre EN
+@mixin text-data-genre-en {
+  font-family: $font-en;
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+
+  @include sp {
+    font-size: calc(8.5 * var(--u));
+    font-weight: 900;
+    line-height: normal;
+    letter-spacing: 0;
+  }
+}
+
+// PC/Data/Time EN
+@mixin text-data-time-en {
+  font-family: $font-en;
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+// PC/Data/Act EN
+@mixin text-data-act-en {
+  font-family: $font-en;
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+// PC/Data/Act JP S ／ SP/Data/Act JP S
+@mixin text-data-act-jp-s {
+  font-family: $font-ja;
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(10.5 * var(--u));
+    line-height: normal;
+  }
+}
+
+// PC/Data/Act EN S
+@mixin text-data-act-en-s {
+  font-family: $font-en;
+  font-size: calc(11 * var(--u));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+// PC/Notes/Timetable JP
+@mixin text-notes-timetable-jp {
+  font-family: $font-ja;
+  font-size: calc(15 * var(--u));
+  font-weight: 500;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+// PC/Display/Stage JP ／ SP/Display/Stage JP
+@mixin text-display-stage-jp {
+  font-family: $font-display;
+  font-size: calc(24.5 * var(--u));
+  font-weight: 900;
+  line-height: normal;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(18.94 * var(--u));
+  }
+}
+
+// PC/Body/Stage JP ／ SP/Body/Stage JP
+@mixin text-body-stage-jp {
+  font-family: $font-ja;
+  font-size: calc(21 * var(--u));
+  font-weight: 700;
+  line-height: calc(34.5 / 21);
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(16.23 * var(--u));
+    line-height: calc(26.67 / 16.23);
+  }
+}
+
+// PC/Lead/Map JP
+@mixin text-lead-map-jp {
+  font-family: $font-ja;
+  font-size: calc(23 * var(--u));
+  font-weight: 500;
+  line-height: 1.52;
+  letter-spacing: 0;
+}
+
+// PC/Numeral/Map EN ／ SP/Numeral/Map EN
+@mixin text-numeral-map-en {
+  font-family: $font-en;
+  font-size: calc(30 * var(--u));
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(20 * var(--u));
+  }
+}
+
+// PC/Lead/Market JP
+@mixin text-lead-market-jp {
+  font-family: $font-ja;
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  line-height: calc(35 / 24);
+  letter-spacing: 0;
+}
+
+// PC/Caption/Stall JP ／ SP/Caption/Stall JP
+@mixin text-caption-stall-jp {
+  font-family: $font-ja;
+  font-size: calc(16.2 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(10.46 * var(--u));
+  }
+}
+
+// PC/Notes/Market JP ／ SP/Notes/Market JP
+@mixin text-notes-market-jp {
+  font-family: $font-ja;
+  font-size: calc(20.4 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(13 * var(--u));
+  }
+}
+
+// PC/Notes/Ticket JP
+@mixin text-notes-ticket-jp {
+  font-family: $font-ja;
+  font-size: calc(20 * var(--u));
+  font-weight: 700;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+// PC/Label/Tax JP ／ SP/Label/Tax JP
+@mixin text-label-tax-jp {
+  font-family: $font-ja;
+  font-size: calc(26 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(20.99 * var(--u));
+  }
+}
+
+// PC/Body/JP 17
+@mixin text-body-jp-17 {
+  font-family: $font-ja;
+  font-size: calc(17 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+// PC/Lead/Access JP ／ SP/Lead/Access JP
+@mixin text-lead-access-jp {
+  font-family: $font-ja;
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+
+  @include sp {
+    font-size: calc(13 * var(--u));
+    line-height: calc(24 / 13);
+  }
+}
+
+// PC/Notes/Access JP
+@mixin text-notes-access-jp {
+  font-family: $font-ja;
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+// PC/Body/Rule JP
+@mixin text-body-rule-jp {
+  font-family: $font-ja;
+  font-size: calc(17 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+// SP/Lead/JP（SP 専用。SP カンプにだけあるスタイル。@include sp の中で使う）
+@mixin text-lead-jp {
+  font-family: $font-ja;
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: calc(25 / 15);
+  letter-spacing: 0;
+}
+
+// SP/Notes/JP（SP 専用。SP カンプにだけあるスタイル。@include sp の中で使う）
+@mixin text-notes-jp {
+  font-family: $font-ja;
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+  line-height: calc(22 / 13);
+  letter-spacing: 0;
+}
+
+// SP/Data/Axis EN（SP 専用。SP カンプにだけあるスタイル。@include sp の中で使う）
+@mixin text-data-axis-en {
+  font-family: $font-en;
+  font-size: calc(11 * var(--u));
+  font-weight: 900;
+  line-height: normal;
+  letter-spacing: 0;
+}
+
+// SP/Caption/Ticket JP（SP 専用。SP カンプにだけあるスタイル。@include sp の中で使う）
+@mixin text-caption-ticket-jp {
+  font-family: $font-ja;
+  font-size: calc(13.73 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+// SP/Caption/Access JP（SP 専用。SP カンプにだけあるスタイル。@include sp の中で使う）
+@mixin text-caption-access-jp {
+  font-family: $font-ja;
+  font-size: calc(11 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+// SP/Body/Rule JP L（SP 専用。SP カンプにだけあるスタイル。@include sp の中で使う）
+@mixin text-body-rule-jp-l {
+  font-family: $font-ja;
+  font-size: calc(14.04 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+// SP/Body/Rule JP R（SP 専用。SP カンプにだけあるスタイル。@include sp の中で使う）
+@mixin text-body-rule-jp-r {
+  font-family: $font-ja;
+  font-size: calc(14.55 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+// SP/Lead/CTA JP（SP 専用。SP カンプにだけあるスタイル。@include sp の中で使う）
+@mixin text-lead-cta-jp {
+  font-family: $font-ja;
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: calc(26 / 15);
+  letter-spacing: 0;
+}

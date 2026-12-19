@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="413" height="424" viewBox="0 0 413 424" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="ticket">
+<use xlink:href="#stroke0_0_13" fill="#F8F4EA"/>
+<mask id="stroke1_0_13" maskUnits="userSpaceOnUse" x="0" y="0" width="413" height="424" fill="black">
+<rect fill="white" width="413" height="424"/>
+<use xlink:href="#stroke0_0_13"/>
+</mask>
+<path d="M393 4C401.837 4.00001 409 11.1634 409 20V143C394.641 143 383 158.67 383 178C383 197.33 394.641 213 409 213V404C409 412.837 401.837 420 393 420H20C11.1634 420 4 412.837 4 404V213C18.3594 213 30 197.33 30 178C30 158.67 18.3594 143 4 143V20C4.00001 11.1634 11.1634 4 20 4H393Z" stroke-width="8" stroke="#14121F" mask="url(#stroke1_0_13)"/>
+</g>
+<defs>
+<path id="stroke0_0_13" d="M393 4C401.837 4.00001 409 11.1634 409 20V143C394.641 143 383 158.67 383 178C383 197.33 394.641 213 409 213V404C409 412.837 401.837 420 393 420H20C11.1634 420 4 412.837 4 404V213C18.3594 213 30 197.33 30 178C30 158.67 18.3594 143 4 143V20C4.00001 11.1634 11.1634 4 20 4H393Z"/>
+</defs>
+</svg>

@@ -1,0 +1,335 @@
+// 07 MARKET。Figma: PC 2:22 / SP 338:9
+// 組み方は 01 HERO と同じ（フレーム .p-market__inner = PC 1440×960 / SP 375×1391 に、calc(N * var(--u)) で絶対配置）。
+// タグ・見出し・屋台の名前・リンクはアウトライン化された SVG（SP のタグ・見出しは 2 行を 1 枚にまとめた）。
+// ライブテキストはリード・屋台の説明・注記。どれも縁取りは無い（カンプを拡大して確認済み）。
+// 屋台は「画像の枠」を li にして、名前と説明を枠からの相対位置で置く（PC は横 1 列、SP は 2 列 × 3 段）。
+
+@use "../global" as *;
+
+.p-market {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-acid;
+}
+
+.p-market__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(1391 * var(--u));
+  }
+}
+
+// 下の帯（カンプでは画面幅いっぱいだが、フレームの中に置いて一緒に拡大縮小する）
+.p-market__ribbon {
+  position: absolute;
+  top: calc(737 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(205 * var(--u));
+  object-fit: cover;
+
+  @include sp {
+    top: calc(1231 * var(--u));
+    height: calc(54 * var(--u));
+  }
+}
+
+.p-market__tag {
+  position: absolute;
+  top: calc(39 * var(--u));
+  left: calc(38 * var(--u));
+  width: calc(566 * var(--u));
+
+  @include sp {
+    top: calc(26 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(175 * var(--u));
+  }
+}
+
+.p-market__tag-image,
+.p-market__title-image,
+.p-market__stall-name-image,
+.p-market__link-image {
+  width: 100%;
+  height: auto;
+}
+
+.p-market__title {
+  position: absolute;
+  top: calc(141 * var(--u));
+  left: calc(42 * var(--u));
+  width: calc(679 * var(--u));
+
+  @include sp {
+    top: calc(132 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+  }
+}
+
+.p-market__lead {
+  @include text-lead-market-jp;
+  position: absolute;
+  top: calc(205 * var(--u));
+  left: calc(45 * var(--u));
+  color: $color-text-ink;
+  white-space: nowrap;
+
+  @include sp {
+    @include text-lead-jp;
+    top: calc(265.7 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    white-space: normal;
+  }
+}
+
+// カンプの改行位置（PC のみ）
+.p-market__lead-br {
+  @include sp {
+    display: none;
+  }
+}
+
+.p-market__list {
+  display: contents;
+}
+
+.p-market__stall {
+  position: absolute;
+}
+
+.p-market__stall-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-market__stall-name {
+  position: absolute;
+}
+
+.p-market__stall-caption {
+  @include text-caption-stall-jp;
+  position: absolute;
+  color: $color-text-ink;
+  white-space: nowrap;
+}
+
+.p-market__note {
+  @include text-notes-market-jp;
+  position: absolute;
+  top: calc(891 * var(--u));
+  left: calc(112 * var(--u));
+  color: $color-text-ink;
+  white-space: nowrap;
+
+  @include sp {
+    top: calc(1308 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    white-space: normal;
+  }
+}
+
+.p-market__link {
+  position: absolute;
+  top: calc(889 * var(--u));
+  left: calc(1150 * var(--u));
+  display: block;
+  width: calc(224 * var(--u));
+
+  @include sp {
+    top: calc(1341 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(190.4 * var(--u));
+  }
+}
+
+.p-market__stall--1 {
+  top: calc(281 * var(--u));
+  left: calc(34 * var(--u));
+  width: calc(276 * var(--u));
+  height: calc(398 * var(--u));
+
+  @include sp {
+    top: calc(364.7 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(157 * var(--u));
+    height: calc(226.399 * var(--u));
+  }
+}
+
+.p-market__stall-name--1 {
+  top: calc(412 * var(--u));
+  left: calc(66 * var(--u));
+  width: calc(118.525 * var(--u));
+
+  @include sp {
+    top: calc(236.3 * var(--u));
+    left: calc(40 * var(--u));
+    width: calc(76.548 * var(--u));
+  }
+}
+
+.p-market__stall-caption--1 {
+  top: calc(448 * var(--u));
+  left: calc(44 * var(--u));
+
+  @include sp {
+    top: calc(264.8 * var(--u));
+    left: calc(26 * var(--u));
+  }
+}
+
+.p-market__stall--2 {
+  top: calc(282 * var(--u));
+  left: calc(307 * var(--u));
+  width: calc(281 * var(--u));
+  height: calc(398 * var(--u));
+
+  @include sp {
+    top: calc(364.7 * var(--u));
+    left: calc(193.996 * var(--u));
+    width: calc(159.844 * var(--u));
+    height: calc(226.399 * var(--u));
+  }
+}
+
+.p-market__stall-name--2 {
+  top: calc(411 * var(--u));
+  left: calc(68 * var(--u));
+  width: calc(119.9 * var(--u));
+
+  @include sp {
+    top: calc(236.3 * var(--u));
+    left: calc(41.004 * var(--u));
+    width: calc(77.436 * var(--u));
+  }
+}
+
+.p-market__stall-caption--2 {
+  top: calc(447 * var(--u));
+  left: calc(56 * var(--u));
+
+  @include sp {
+    top: calc(264.8 * var(--u));
+    left: calc(33.004 * var(--u));
+  }
+}
+
+.p-market__stall--3 {
+  top: calc(279 * var(--u));
+  left: calc(593 * var(--u));
+  width: calc(274 * var(--u));
+  height: calc(401 * var(--u));
+
+  @include sp {
+    top: calc(644.7 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(155.862 * var(--u));
+    height: calc(228.105 * var(--u));
+  }
+}
+
+.p-market__stall-name--3 {
+  top: calc(414 * var(--u));
+  left: calc(73 * var(--u));
+  width: calc(94.989 * var(--u));
+
+  @include sp {
+    top: calc(238.3 * var(--u));
+    left: calc(47 * var(--u));
+    width: calc(61.348 * var(--u));
+  }
+}
+
+.p-market__stall-caption--3 {
+  top: calc(450 * var(--u));
+  left: calc(63 * var(--u));
+
+  @include sp {
+    top: calc(266.8 * var(--u));
+    left: calc(41 * var(--u));
+  }
+}
+
+.p-market__stall--4 {
+  top: calc(280 * var(--u));
+  left: calc(870 * var(--u));
+  width: calc(274 * var(--u));
+  height: calc(400 * var(--u));
+
+  @include sp {
+    top: calc(644.7 * var(--u));
+    left: calc(193.998 * var(--u));
+    width: calc(155.862 * var(--u));
+    height: calc(227.536 * var(--u));
+  }
+}
+
+.p-market__stall-name--4 {
+  top: calc(413 * var(--u));
+  left: calc(60 * var(--u));
+  width: calc(117.561 * var(--u));
+
+  @include sp {
+    top: calc(237.3 * var(--u));
+    left: calc(40.002 * var(--u));
+    width: calc(75.925 * var(--u));
+  }
+}
+
+.p-market__stall-caption--4 {
+  top: calc(449 * var(--u));
+  left: calc(46 * var(--u));
+
+  @include sp {
+    top: calc(265.8 * var(--u));
+    left: calc(30.002 * var(--u));
+  }
+}
+
+.p-market__stall--5 {
+  top: calc(280 * var(--u));
+  left: calc(1144 * var(--u));
+  width: calc(271 * var(--u));
+  height: calc(400 * var(--u));
+
+  @include sp {
+    top: calc(924.7 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(154.156 * var(--u));
+    height: calc(227.536 * var(--u));
+  }
+}
+
+.p-market__stall-name--5 {
+  top: calc(413 * var(--u));
+  left: calc(62 * var(--u));
+  width: calc(118.284 * var(--u));
+
+  @include sp {
+    top: calc(237.3 * var(--u));
+    left: calc(39 * var(--u));
+    width: calc(76.393 * var(--u));
+  }
+}
+
+.p-market__stall-caption--5 {
+  top: calc(449 * var(--u));
+  left: calc(48 * var(--u));
+
+  @include sp {
+    top: calc(265.8 * var(--u));
+    left: calc(30 * var(--u));
+  }
+}

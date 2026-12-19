@@ -1,0 +1,27 @@
+// 共通の値。出どころは Figma の Variables（.claude/rules/design-tokens-overprint.md に一覧）。
+// ⚠ 値を変えるときは design-tokens-overprint.md の表も直す。
+
+// color（Figma: ground/* = 地、line/* = 縁取り・罫線、text/* = 文字。同じ値でも Figma の変数どおりに分けておく）
+$color-ground-signal: #fa2e02;
+$color-ground-ultra: #0e3ac1;
+$color-ground-acid: #def920;
+$color-ground-plum: #5b2176;
+$color-ground-bone: #f8f4ea;
+$color-line-ink: #14121f;
+$color-line-bone: #f8f4ea;
+$color-text-ink: #14121f;
+$color-text-bone: #f8f4ea;
+$color-text-acid: #def920;
+
+// font
+$font-en: "Archivo", sans-serif;
+$font-ja: "Noto Sans JP", sans-serif;
+$font-display: "Zen Kaku Gothic New", sans-serif;
+
+// layout（Figma のフレーム幅と、SP のテキスト開始位置）
+$width-design-pc: 1440px;
+$width-design-sp: 375px;
+$space-gutter-sp: 24px;
+
+// breakpoint
+$breakpoint-sp: 767px;

@@ -1,0 +1,2838 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>OVERPRINT | 街の余白を、音で刷り上げる。</title>
+    <meta
+      name="description"
+      content="街と海が交わる広場に、二日間だけの音楽風景が立ち上がる。低くうねる音と、少しずれた輪郭が重なりあうその瞬間を、会場で。"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/destyle.css@4.0.1/destyle.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Noto+Sans+JP:wght@500;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap"
+    />
+    <!-- Figma にファビコンが無いので、空のアイコンを指定してブラウザの /favicon.ico への自動リクエスト（404）を止める。ファビコンが決まったらここを差し替える -->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ヘッダー（Figma: 01 HERO 内のロゴ枠と罫線） -->
+    <header class="l-header">
+      <div class="l-header__inner">
+        <a class="l-header__logo" href="#top">
+          <picture>
+            <source
+              media="(max-width: 767px)"
+              srcset="./image/header-logo-sp.svg"
+              width="168"
+              height="46"
+            />
+            <img
+              class="l-header__logo-image"
+              src="./image/header-logo-pc.svg"
+              alt="OVERPRINT"
+              width="225"
+              height="62"
+            />
+          </picture>
+        </a>
+        <div class="l-header__line"></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 01 HERO（PC 2:16 / SP 338:3） -->
+      <section class="p-hero" id="top">
+        <div class="p-hero__inner">
+          <div class="p-hero__background">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="./image/hero-bg-sp.png"
+                width="750"
+                height="2200"
+              />
+              <img
+                class="p-hero__background-image"
+                src="./image/hero-bg-pc.png"
+                alt=""
+                width="1536"
+                height="1024"
+              />
+            </picture>
+          </div>
+          <h1 class="p-hero__title">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="./image/hero-title-sp.svg"
+                width="343"
+                height="145"
+              />
+              <img
+                class="p-hero__title-image"
+                src="./image/hero-title-pc.svg"
+                alt="街の余白を、音で刷り上げる。"
+                width="1316"
+                height="178"
+              />
+            </picture>
+          </h1>
+
+          <p class="p-hero__tagline">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="./image/hero-tagline-sp.svg"
+                width="331"
+                height="62"
+              />
+              <img
+                class="p-hero__tagline-image"
+                src="./image/hero-tagline-pc.svg"
+                alt="TWO DAYS OF SOUND, PRINTED OVER THE CITY."
+                width="660"
+                height="35"
+              />
+            </picture>
+          </p>
+
+          <div class="p-hero__rule"></div>
+
+          <ul class="p-hero__meta">
+            <li class="p-hero__date">
+              <img
+                class="p-hero__date-icon"
+                src="./image/hero-calendar.svg"
+                alt=""
+                width="34"
+                height="34"
+              />
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcset="./image/hero-date-sp.svg"
+                  width="285"
+                  height="18"
+                />
+                <img
+                  class="p-hero__date-image"
+                  src="./image/hero-date-pc.svg"
+                  alt="2027.05.15 SAT - 05.16 SUN"
+                  width="326"
+                  height="30"
+                />
+              </picture>
+            </li>
+            <li class="p-hero__venue">
+              <img
+                class="p-hero__venue-icon"
+                src="./image/hero-pin-pc.svg"
+                alt=""
+                width="29"
+                height="42"
+              />
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcset="./image/hero-venue-sp.svg"
+                  width="190"
+                  height="26"
+                />
+                <img
+                  class="p-hero__venue-image"
+                  src="./image/hero-venue-pc.svg"
+                  alt="臨海公園 特設会場"
+                  width="120"
+                  height="30"
+                />
+              </picture>
+            </li>
+          </ul>
+
+          <p class="p-hero__lead">
+            街と海が交わる広場に、<br
+              class="p-hero__break-sp"
+            />二日間だけの音楽風景が立ち上がる。<br />低くうねる音と、少しずれた輪郭が<br
+              class="p-hero__break-sp"
+            />重なりあうその瞬間を、会場で。
+          </p>
+
+          <a class="p-hero__button p-hero__button--primary" href="#ticket">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="./image/hero-button-primary-sp.svg"
+                width="331"
+                height="60"
+              />
+              <img
+                class="p-hero__button-image p-hero__button-image--primary"
+                src="./image/hero-button-primary-pc.svg"
+                alt="チケットを買う"
+                width="236"
+                height="67"
+              />
+            </picture>
+          </a>
+          <a class="p-hero__button p-hero__button--secondary" href="#lineup">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="./image/hero-button-secondary-sp.svg"
+                width="327"
+                height="56"
+              />
+              <img
+                class="p-hero__button-image"
+                src="./image/hero-button-secondary-pc.svg"
+                alt="ラインナップを見る"
+                width="287"
+                height="63"
+              />
+            </picture>
+          </a>
+        </div>
+      </section>
+
+      <!-- 02 ABOUT（PC 2:17 / SP 338:4） -->
+      <section class="p-about" id="about">
+        <div class="p-about__inner">
+          <div class="p-about__background">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="./image/about-bg-sp.png"
+                width="750"
+                height="1720"
+              />
+              <img
+                class="p-about__background-image"
+                src="./image/about-bg-pc.png"
+                alt=""
+                width="1536"
+                height="1024"
+                loading="lazy"
+              />
+            </picture>
+          </div>
+          <p class="p-about__tag">ABOUT</p>
+
+          <h2 class="p-about__title">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="./image/about-title-sp.svg"
+                width="327"
+                height="101"
+              />
+              <img
+                class="p-about__title-image"
+                src="./image/about-title-pc.svg"
+                alt="街の余白に、まだ知らない音が立ち上がる。"
+                width="811"
+                height="87"
+                loading="lazy"
+              />
+            </picture>
+          </h2>
+
+          <p class="p-about__lead">
+            海風が抜ける広場を、<br
+              class="p-about__break-sp"
+            />三本の音の帯が横切る。<br />昼と夜、近さと遠さが<br
+              class="p-about__break-sp"
+            />ゆっくり重なって、<br />二日だけの景色になる。<br
+              class="p-about__break-sp"
+            />歩きながら、見つけてください。
+          </p>
+
+          <ul class="p-about__stats">
+            <li class="p-about__stat">
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcset="./image/about-stat-days-sp.svg"
+                  width="64"
+                  height="32"
+                />
+                <img
+                  class="p-about__stat-image p-about__stat-image--days"
+                  src="./image/about-stat-days-pc.svg"
+                  alt="2日間"
+                  width="163"
+                  height="82"
+                  loading="lazy"
+                />
+              </picture>
+              <span class="p-about__stat-label p-about__stat-label--days"
+                >開催日数</span
+              >
+            </li>
+            <li class="p-about__stat">
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcset="./image/about-stat-stages-sp.svg"
+                  width="98"
+                  height="32"
+                />
+                <img
+                  class="p-about__stat-image p-about__stat-image--stages"
+                  src="./image/about-stat-stages-pc.svg"
+                  alt="3ステージ"
+                  width="247"
+                  height="82"
+                  loading="lazy"
+                />
+              </picture>
+              <span class="p-about__stat-label p-about__stat-label--stages"
+                >会場構成</span
+              >
+            </li>
+            <li class="p-about__stat">
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcset="./image/about-stat-acts-sp.svg"
+                  width="69"
+                  height="31"
+                />
+                <img
+                  class="p-about__stat-image p-about__stat-image--acts"
+                  src="./image/about-stat-acts-pc.svg"
+                  alt="18組"
+                  width="154"
+                  height="82"
+                  loading="lazy"
+                />
+              </picture>
+              <span class="p-about__stat-label p-about__stat-label--acts"
+                >出演予定</span
+              >
+            </li>
+          </ul>
+          <div class="p-about__divider p-about__divider--first"></div>
+          <div class="p-about__divider p-about__divider--second"></div>
+
+          <a class="p-about__link" href="#">
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="./image/about-link-sp.svg"
+                width="190"
+                height="22"
+              />
+              <img
+                class="p-about__link-image"
+                src="./image/about-link-pc.svg"
+                alt="開催概要を見る"
+                width="297"
+                height="32"
+                loading="lazy"
+              />
+            </picture>
+          </a>
+        </div>
+      </section>
+
+      <!-- 03 LINEUP（PC 2:18 / SP 338:5） -->
+      <section class="p-lineup" id="lineup">
+        <div class="p-lineup__inner">
+          <img
+            class="p-lineup__decor p-lineup__decor--top-left"
+            src="./image/lineup-decor-top-left.png"
+            alt=""
+            width="417"
+            height="242"
+            loading="lazy"
+          />
+          <img
+            class="p-lineup__decor p-lineup__decor--top-right"
+            src="./image/lineup-decor-top-right.png"
+            alt=""
+            width="425"
+            height="242"
+            loading="lazy"
+          />
+          <img
+            class="p-lineup__decor p-lineup__decor--bottom-left"
+            src="./image/lineup-decor-bottom-left.png"
+            alt=""
+            width="169"
+            height="241"
+            loading="lazy"
+          />
+          <img
+            class="p-lineup__decor p-lineup__decor--bottom-right"
+            src="./image/lineup-decor-bottom-right.png"
+            alt=""
+            width="169"
+            height="241"
+            loading="lazy"
+          />
+          <p class="p-lineup__badge">
+            <img
+              class="p-lineup__badge-image"
+              src="./image/lineup-badge.png"
+              alt=""
+              width="607"
+              height="82"
+              loading="lazy"
+            />
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/lineup-badge-label-sp.svg"
+                width="77"
+                height="21" />
+              <img
+                class="p-lineup__badge-label"
+                src="./image/lineup-badge-label-pc.svg"
+                alt="LINE UP"
+                width="192"
+                height="53"
+                loading="lazy"
+            /></picture>
+          </p>
+          <h2 class="p-lineup__title">
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/lineup-title-sp.svg"
+                width="345"
+                height="171" />
+              <img
+                class="p-lineup__title-image"
+                src="./image/lineup-title-pc.svg"
+                alt="この街で鳴る、18組の名前。"
+                width="1258"
+                height="186"
+                loading="lazy"
+            /></picture>
+          </h2>
+          <div class="p-lineup__rule p-lineup__rule--first">
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/lineup-rule-sp.svg"
+                width="331"
+                height="22" />
+              <img
+                class="p-lineup__rule-image"
+                src="./image/lineup-rule-pc-1.svg"
+                alt=""
+                width="1408"
+                height="26"
+                loading="lazy"
+            /></picture>
+          </div>
+          <ul>
+            <li>
+              <picture
+                ><source
+                  media="(max-width: 767px)"
+                  srcset="./image/lineup-name-nightmetro-sp.svg"
+                  width="336"
+                  height="162" />
+                <img
+                  class="p-lineup__name p-lineup__name--nightmetro"
+                  src="./image/lineup-name-nightmetro-pc.svg"
+                  alt="ナイトメトロ"
+                  width="356"
+                  height="172"
+                  loading="lazy"
+              /></picture>
+            </li>
+            <li>
+              <picture
+                ><source
+                  media="(max-width: 767px)"
+                  srcset="./image/lineup-name-float-sp.svg"
+                  width="334"
+                  height="116" />
+                <img
+                  class="p-lineup__name p-lineup__name--float"
+                  src="./image/lineup-name-float-pc.svg"
+                  alt="FLOAT SIGNAL"
+                  width="404"
+                  height="140"
+                  loading="lazy"
+              /></picture>
+            </li>
+            <li>
+              <picture
+                ><source
+                  media="(max-width: 767px)"
+                  srcset="./image/lineup-name-shinonome-sp.svg"
+                  width="334"
+                  height="109" />
+                <img
+                  class="p-lineup__name p-lineup__name--shinonome"
+                  src="./image/lineup-name-shinonome-pc.svg"
+                  alt="東雲エレクトリック"
+                  width="533"
+                  height="174"
+                  loading="lazy"
+              /></picture>
+            </li>
+          </ul>
+          <span class="c-sep-bar p-lineup__sep p-lineup__sep--headliner-1"
+            ><img
+              class="c-sep-bar__image"
+              src="./image/lineup-sep-bar-l.svg"
+              alt=""
+              width="34"
+              height="128"
+              loading="lazy"
+          /></span>
+          <span class="c-sep-bar p-lineup__sep p-lineup__sep--headliner-2"
+            ><img
+              class="c-sep-bar__image"
+              src="./image/lineup-sep-bar-l.svg"
+              alt=""
+              width="34"
+              height="128"
+              loading="lazy"
+          /></span>
+          <div class="p-lineup__rule p-lineup__rule--second">
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/lineup-rule-sp.svg"
+                width="331"
+                height="22" />
+              <img
+                class="p-lineup__rule-image"
+                src="./image/lineup-rule-pc-2.svg"
+                alt=""
+                width="1408"
+                height="26"
+                loading="lazy"
+            /></picture>
+          </div>
+          <ul>
+            <li>
+              <picture
+                ><source
+                  media="(max-width: 767px)"
+                  srcset="./image/lineup-name-kujira-sp.svg"
+                  width="89"
+                  height="59" />
+                <img
+                  class="p-lineup__name p-lineup__name--kujira"
+                  src="./image/lineup-name-kujira-pc.svg"
+                  alt="クジラ商会"
+                  width="194"
+                  height="129"
+                  loading="lazy"
+              /></picture>
+            </li>
+            <li>
+              <picture
+                ><source
+                  media="(max-width: 767px)"
+                  srcset="./image/lineup-name-moss-sp.svg"
+                  width="117"
+                  height="46" />
+                <img
+                  class="p-lineup__name p-lineup__name--moss"
+                  src="./image/lineup-name-moss-pc.svg"
+                  alt="MOSS GARDEN"
+                  width="255"
+                  height="100"
+                  loading="lazy"
+              /></picture>
+            </li>
+            <li>
+              <picture
+                ><source
+                  media="(max-width: 767px)"
+                  srcset="./image/lineup-name-jushichiji-sp.svg"
+                  width="104"
+                  height="56" />
+                <img
+                  class="p-lineup__name p-lineup__name--jushichiji"
+                  src="./image/lineup-name-jushichiji-pc.svg"
+                  alt="十七時の合図"
+                  width="227"
+                  height="121"
+                  loading="lazy"
+              /></picture>
+            </li>
+            <li>
+              <picture
+                ><source
+                  media="(max-width: 767px)"
+                  srcset="./image/lineup-name-neon-sp.svg"
+                  width="105"
+                  height="46" />
+                <img
+                  class="p-lineup__name p-lineup__name--neon"
+                  src="./image/lineup-name-neon-pc.svg"
+                  alt="NEON FERRY"
+                  width="228"
+                  height="100"
+                  loading="lazy"
+              /></picture>
+            </li>
+            <li>
+              <picture
+                ><source
+                  media="(max-width: 767px)"
+                  srcset="./image/lineup-name-wangan-sp.svg"
+                  width="91"
+                  height="61" />
+                <img
+                  class="p-lineup__name p-lineup__name--wangan"
+                  src="./image/lineup-name-wangan-pc.svg"
+                  alt="湾岸ソーダ"
+                  width="198"
+                  height="132"
+                  loading="lazy"
+              /></picture>
+            </li>
+          </ul>
+          <span
+            class="c-sep-bar c-sep-bar--small p-lineup__sep p-lineup__sep--second-1"
+            ><img
+              class="c-sep-bar__image c-sep-bar__image--small"
+              src="./image/lineup-sep-bar-s.svg"
+              alt=""
+              width="27"
+              height="92"
+              loading="lazy"
+          /></span>
+          <span
+            class="c-sep-bar c-sep-bar--small p-lineup__sep p-lineup__sep--second-2"
+            ><img
+              class="c-sep-bar__image c-sep-bar__image--small"
+              src="./image/lineup-sep-bar-s.svg"
+              alt=""
+              width="27"
+              height="92"
+              loading="lazy"
+          /></span>
+          <span
+            class="c-sep-bar c-sep-bar--small p-lineup__sep p-lineup__sep--second-3"
+            ><img
+              class="c-sep-bar__image c-sep-bar__image--small"
+              src="./image/lineup-sep-bar-s.svg"
+              alt=""
+              width="27"
+              height="92"
+              loading="lazy"
+          /></span>
+          <span
+            class="c-sep-bar c-sep-bar--small p-lineup__sep p-lineup__sep--second-4"
+            ><img
+              class="c-sep-bar__image c-sep-bar__image--small"
+              src="./image/lineup-sep-bar-s.svg"
+              alt=""
+              width="27"
+              height="92"
+              loading="lazy"
+          /></span>
+          <ul>
+            <li class="c-chip c-chip--plum p-lineup__chip p-lineup__chip--hare">
+              <span class="c-chip__name">ハレノヒ楽団</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-plum.png"
+                alt=""
+                width="204"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+            <li
+              class="c-chip c-chip--ultra p-lineup__chip p-lineup__chip--blue-tarp"
+            >
+              <span class="c-chip__name c-chip__name--en">BLUE TARP</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-ultra.png"
+                alt=""
+                width="206"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+            <li
+              class="c-chip c-chip--acid p-lineup__chip p-lineup__chip--mitsuki"
+            >
+              <span class="c-chip__name">三月のドア</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-acid.png"
+                alt=""
+                width="177"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+            <li
+              class="c-chip c-chip--plum p-lineup__chip p-lineup__chip--tide-machine"
+            >
+              <span class="c-chip__name c-chip__name--en">TIDE MACHINE</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-tide-machine.png"
+                alt=""
+                width="259"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+            <li
+              class="c-chip c-chip--acid p-lineup__chip p-lineup__chip--hikarigoke"
+            >
+              <span class="c-chip__name">ヒカリゴケ</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-acid.png"
+                alt=""
+                width="177"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+            <li
+              class="c-chip c-chip--ultra p-lineup__chip p-lineup__chip--slow-boat"
+            >
+              <span class="c-chip__name c-chip__name--en">SLOW BOAT</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-slow-boat.png"
+                alt=""
+                width="214"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+            <li
+              class="c-chip c-chip--acid p-lineup__chip p-lineup__chip--kiosk-radio"
+            >
+              <span class="c-chip__name c-chip__name--en">KIOSK RADIO</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-kiosk-radio.png"
+                alt=""
+                width="239"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+            <li
+              class="c-chip c-chip--plum p-lineup__chip p-lineup__chip--kujira-za"
+            >
+              <span class="c-chip__name">くじら座</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-kujira-za.png"
+                alt=""
+                width="150"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+            <li
+              class="c-chip c-chip--ultra p-lineup__chip p-lineup__chip--yogisha"
+            >
+              <span class="c-chip__name">夜汽車クラブ</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-yogisha-club.png"
+                alt=""
+                width="204"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+            <li
+              class="c-chip c-chip--acid p-lineup__chip p-lineup__chip--paper-moon"
+            >
+              <span class="c-chip__name c-chip__name--en">PAPER MOON</span
+              ><img
+                class="c-chip__crowd"
+                src="./image/lineup-chip-silhouette-paper-moon.png"
+                alt=""
+                width="240"
+                height="34"
+                loading="lazy"
+              />
+            </li>
+          </ul>
+          <p class="p-lineup__note">
+            <span class="p-lineup__note-plate"></span>
+            <span class="p-lineup__note-body"
+              ><span class="p-lineup__note-star"
+                ><img
+                  class="p-lineup__note-star-image"
+                  src="./image/lineup-note-star.svg"
+                  alt=""
+                  width="62"
+                  height="62"
+                  loading="lazy" /></span
+              ><span class="p-lineup__note-text"
+                >※ 出演者は予告なく変更になる場合があります</span
+              ></span
+            >
+          </p>
+          <a class="p-lineup__link" href="#">
+            <img
+              class="p-lineup__link-background"
+              src="./image/lineup-link-background.png"
+              alt=""
+              width="580"
+              height="109"
+              loading="lazy"
+            />
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/lineup-link-label-sp.svg"
+                width="178"
+                height="54" />
+              <img
+                class="p-lineup__link-label"
+                src="./image/lineup-link-label-pc.svg"
+                alt="全出演者を見る"
+                width="315"
+                height="96"
+                loading="lazy"
+            /></picture>
+            <img
+              class="p-lineup__link-chevron"
+              src="./image/lineup-link-chevron.png"
+              alt=""
+              width="58"
+              height="54"
+              loading="lazy"
+            />
+          </a>
+          <img
+            class="p-lineup__wedge p-lineup__wedge--left"
+            src="./image/lineup-wedge-left.svg"
+            alt=""
+            width="107"
+            height="133"
+            loading="lazy"
+          />
+          <img
+            class="p-lineup__wedge p-lineup__wedge--right"
+            src="./image/lineup-wedge-right.svg"
+            alt=""
+            width="107"
+            height="133"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!-- 04 TIMETABLE（PC 2:19 / SP 338:6） -->
+      <section class="p-timetable" id="timetable">
+        <div class="p-timetable__inner">
+          <div class="p-timetable__band-plum"></div>
+          <div class="p-timetable__band">
+            <img
+              class="p-timetable__band-image"
+              src="./image/timetable-band-pc.svg"
+              alt=""
+              width="1010"
+              height="174"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-timetable__plate"></div>
+          <p class="p-timetable__tag">
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/timetable-tag-sp.svg"
+                width="110"
+                height="19" />
+              <img
+                class="p-timetable__tag-image"
+                src="./image/timetable-tag-pc.svg"
+                alt="TIME TABLE"
+                width="135"
+                height="23"
+                loading="lazy"
+            /></picture>
+          </p>
+          <h2 class="p-timetable__title">
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/timetable-title-sp.svg"
+                width="327"
+                height="87" />
+              <img
+                class="p-timetable__title-image"
+                src="./image/timetable-title-pc.svg"
+                alt="二日間、三つの舞台を音が駆け抜ける。"
+                width="851"
+                height="66"
+                loading="lazy"
+            /></picture>
+          </h2>
+          <div class="p-timetable__tabs" role="tablist" aria-label="開催日">
+            <button
+              class="p-timetable__tab p-timetable__tab--sat is-active"
+              id="timetable-tab-sat"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="timetable-sat"
+            >
+              <span class="p-timetable__tab-date">5/15</span
+              ><span class="p-timetable__tab-day">SAT</span>
+            </button>
+            <button
+              class="p-timetable__tab p-timetable__tab--sun"
+              id="timetable-tab-sun"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="timetable-sun"
+              tabindex="-1"
+            >
+              <span class="p-timetable__tab-date">5/16</span
+              ><span class="p-timetable__tab-day">SUN</span>
+            </button>
+          </div>
+          <ol class="p-timetable__hours" aria-hidden="true">
+            <li class="p-timetable__hour">11:00</li>
+            <li class="p-timetable__hour">12:00</li>
+            <li class="p-timetable__hour">13:00</li>
+            <li class="p-timetable__hour">14:00</li>
+            <li class="p-timetable__hour">15:00</li>
+            <li class="p-timetable__hour">16:00</li>
+            <li class="p-timetable__hour">17:00</li>
+            <li class="p-timetable__hour">18:00</li>
+            <li class="p-timetable__hour">19:00</li>
+          </ol>
+          <div
+            class="p-timetable__panel"
+            id="timetable-sat"
+            role="tabpanel"
+            aria-labelledby="timetable-tab-sat"
+          >
+            <div class="p-timetable__row p-timetable__row--signal">
+              <div class="p-timetable__stage p-timetable__stage--signal">
+                <picture
+                  ><source
+                    media="(max-width: 767px)"
+                    srcset="./image/timetable-stage-signal-sp.svg"
+                    width="76"
+                    height="30" />
+                  <img
+                    class="p-timetable__stage-image p-timetable__stage-image--signal"
+                    src="./image/timetable-stage-signal-pc.svg"
+                    alt="SIGNAL STAGE"
+                    width="124"
+                    height="49"
+                    loading="lazy"
+                /></picture>
+                <span class="p-timetable__stage-label" aria-hidden="true"
+                  >STAGE</span
+                >
+                <span class="p-timetable__open-box"></span>
+                <span class="p-timetable__open">OPEN 10:30</span>
+              </div>
+              <ul
+                class="p-timetable__axis p-timetable__axis--signal"
+                aria-hidden="true"
+              >
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">11:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">12:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">13:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">14:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">15:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">16:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">17:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">18:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">19:00</span>
+                </li>
+              </ul>
+              <ul class="p-timetable__list">
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-01"
+                >
+                  <p class="c-slot__name">ナイトメトロ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">11:00-11:50</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-02"
+                >
+                  <p class="c-slot__name">ハレノヒ楽団</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">11:50-12:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-03"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    FLOAT SIGNAL
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">12:00-12:50</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-04"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    BLUE TARP
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">12:50-13:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-05"
+                >
+                  <p class="c-slot__name c-slot__name--small">
+                    東雲エレクトリック
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">13:00-13:50</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-06"
+                >
+                  <p class="c-slot__name">三月のドア</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">13:50-14:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-07"
+                >
+                  <p class="c-slot__name">クジラ商会</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V LIVE</span>
+                    <span class="c-slot__time">14:00-15:10</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-08"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    TIDE MACHINE
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">15:10-16:00</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-09"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    MOSS GARDEN
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">15:20-16:10</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-10"
+                >
+                  <p class="c-slot__name">ヒカリゴケ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">16:10-17:00</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-11"
+                >
+                  <p class="c-slot__name">十七時の合図</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">16:20-17:10</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-12"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    NEON FERRY
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">17:20-18:10</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-13"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    SLOW BOAT
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">18:10-19:00</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-14"
+                >
+                  <p class="c-slot__name">湾岸ソーダ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">18:20-19:30</span>
+                  </p>
+                </li>
+              </ul>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-1"
+              ></span>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-2"
+              ></span>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-3"
+              ></span>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-4"
+              ></span>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-5"
+              ></span>
+            </div>
+            <div class="p-timetable__row p-timetable__row--ultra">
+              <div class="p-timetable__stage p-timetable__stage--ultra">
+                <picture
+                  ><source
+                    media="(max-width: 767px)"
+                    srcset="./image/timetable-stage-ultra-sp.svg"
+                    width="70"
+                    height="30" />
+                  <img
+                    class="p-timetable__stage-image p-timetable__stage-image--ultra"
+                    src="./image/timetable-stage-ultra-pc.svg"
+                    alt="ULTRA STAGE"
+                    width="110"
+                    height="47"
+                    loading="lazy"
+                /></picture>
+                <span class="p-timetable__stage-label" aria-hidden="true"
+                  >STAGE</span
+                >
+                <span class="p-timetable__open-box"></span>
+                <span class="p-timetable__open">OPEN 10:45</span>
+              </div>
+              <ul
+                class="p-timetable__axis p-timetable__axis--ultra"
+                aria-hidden="true"
+              >
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">11:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">12:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">13:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">14:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">15:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">16:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">17:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">18:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">19:00</span>
+                </li>
+              </ul>
+              <ul class="p-timetable__list">
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-01"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    KIOSK RADIO
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">11:00-11:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-02"
+                >
+                  <p class="c-slot__name">十七時の合図</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">11:45-12:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-03"
+                >
+                  <p class="c-slot__name">くじら座</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">12:00-12:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-04"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    NEON FERRY
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">12:45-13:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-05"
+                >
+                  <p class="c-slot__name">夜汽車クラブ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V LIVE</span>
+                    <span class="c-slot__time">13:00-13:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-06"
+                >
+                  <p class="c-slot__name">湾岸ソーダ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">13:45-14:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-07"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    PAPER MOON
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">14:00-14:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-08"
+                >
+                  <p class="c-slot__name">ハレノヒ楽団</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">14:45-15:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-09"
+                >
+                  <p class="c-slot__name">ナイトメトロ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">15:00-15:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-10"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    BLUE TARP
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">15:45-16:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-11"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    FLOAT SIGNAL
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">16:00-16:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-12"
+                >
+                  <p class="c-slot__name">三月のドア</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">16:45-17:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-13"
+                >
+                  <p class="c-slot__name c-slot__name--small">
+                    東雲エレクトリック
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">17:00-17:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-14"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    TIDE MACHINE
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">17:45-18:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-15"
+                >
+                  <p class="c-slot__name">クジラ商会</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">18:00-18:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-16"
+                >
+                  <p class="c-slot__name">ヒカリゴケ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">18:45-19:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-17"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    MOSS GARDEN
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">19:00-19:45</span>
+                  </p>
+                </li>
+              </ul>
+              <span class="p-timetable__cell p-timetable__cell--ultra-1"></span>
+              <span class="p-timetable__cell p-timetable__cell--ultra-2"></span>
+            </div>
+            <div class="p-timetable__row p-timetable__row--acid">
+              <div class="p-timetable__stage p-timetable__stage--acid">
+                <picture
+                  ><source
+                    media="(max-width: 767px)"
+                    srcset="./image/timetable-stage-acid-sp.svg"
+                    width="59"
+                    height="30" />
+                  <img
+                    class="p-timetable__stage-image p-timetable__stage-image--acid"
+                    src="./image/timetable-stage-acid-pc.svg"
+                    alt="ACID STAGE"
+                    width="93"
+                    height="47"
+                    loading="lazy"
+                /></picture>
+                <span class="p-timetable__stage-label" aria-hidden="true"
+                  >STAGE</span
+                >
+                <span class="p-timetable__open-box"></span>
+                <span class="p-timetable__open">OPEN 10:45</span>
+              </div>
+              <ul
+                class="p-timetable__axis p-timetable__axis--acid"
+                aria-hidden="true"
+              >
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">11:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">12:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">13:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">14:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">15:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">16:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">17:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">18:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">19:00</span>
+                </li>
+              </ul>
+              <ul class="p-timetable__list">
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-01"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    SLOW BOAT
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">11:00-11:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-02"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    MOSS GARDEN
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">11:40-12:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-03"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    KIOSK RADIO
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">12:00-12:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-04"
+                >
+                  <p class="c-slot__name">十七時の合図</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">12:40-13:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-05"
+                >
+                  <p class="c-slot__name">くじら座</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">13:00-13:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-06"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    NEON FERRY
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">13:40-14:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-07"
+                >
+                  <p class="c-slot__name">夜汽車クラブ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">14:00-14:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-08"
+                >
+                  <p class="c-slot__name">湾岸ソーダ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">14:40-15:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-09"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    PAPER MOON
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">15:00-15:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-10"
+                >
+                  <p class="c-slot__name">ハレノヒ楽団</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">15:40-16:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-11"
+                >
+                  <p class="c-slot__name">ナイトメトロ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">16:00-16:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-12"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    BLUE TARP
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">16:40-17:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-13"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    FLOAT SIGNAL
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">17:00-17:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-14"
+                >
+                  <p class="c-slot__name">三月のドア</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">17:40-18:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-15"
+                >
+                  <p class="c-slot__name c-slot__name--small">
+                    東雲エレクトリック
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">18:00-18:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-16"
+                >
+                  <p class="c-slot__name c-slot__name--en-small">
+                    TIDE MACHINE
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">18:40-19:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-17"
+                >
+                  <p class="c-slot__name">クジラ商会</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">19:00-19:40</span>
+                  </p>
+                </li>
+              </ul>
+              <span class="p-timetable__cell p-timetable__cell--acid-1"></span>
+              <span class="p-timetable__cell p-timetable__cell--acid-2"></span>
+            </div>
+          </div>
+          <!-- 5/16 SUN は Figma にデザインが無いので、架空のデータ（5/15 と同じ枠の位置・時刻・種別で、出演者名を入れ替えた） -->
+          <div
+            class="p-timetable__panel"
+            id="timetable-sun"
+            role="tabpanel"
+            aria-labelledby="timetable-tab-sun"
+            hidden
+          >
+            <div class="p-timetable__row p-timetable__row--signal">
+              <div class="p-timetable__stage p-timetable__stage--signal">
+                <picture
+                  ><source
+                    media="(max-width: 767px)"
+                    srcset="./image/timetable-stage-signal-sp.svg"
+                    width="76"
+                    height="30" />
+                  <img
+                    class="p-timetable__stage-image p-timetable__stage-image--signal"
+                    src="./image/timetable-stage-signal-pc.svg"
+                    alt="SIGNAL STAGE"
+                    width="124"
+                    height="49"
+                    loading="lazy"
+                /></picture>
+                <span class="p-timetable__stage-label" aria-hidden="true"
+                  >STAGE</span
+                >
+                <span class="p-timetable__open-box"></span>
+                <span class="p-timetable__open">OPEN 10:30</span>
+              </div>
+              <ul
+                class="p-timetable__axis p-timetable__axis--signal"
+                aria-hidden="true"
+              >
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">11:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">12:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">13:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">14:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">15:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">16:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">17:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">18:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">19:00</span>
+                </li>
+              </ul>
+              <ul class="p-timetable__list">
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-01"
+                >
+                  <p class="c-slot__name c-slot__name--small">
+                    東雲エレクトリック
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">11:00-11:50</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-02"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    TIDE MACHINE
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">11:50-12:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-03"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    MOSS GARDEN
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">12:00-12:50</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-04"
+                >
+                  <p class="c-slot__name">十七時の合図</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">12:50-13:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-05"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    NEON FERRY
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">13:00-13:50</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-06"
+                >
+                  <p class="c-slot__name">ヒカリゴケ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">13:50-14:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-07"
+                >
+                  <p class="c-slot__name">クジラ商会</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V LIVE</span>
+                    <span class="c-slot__time">14:00-15:10</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-08"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    KIOSK RADIO
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">15:10-16:00</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-09"
+                >
+                  <p class="c-slot__name">十七時の合図</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">15:20-16:10</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-10"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    SLOW BOAT
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">16:10-17:00</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-11"
+                >
+                  <p class="c-slot__name">くじら座</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">16:20-17:10</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-12"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    NEON FERRY
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">17:20-18:10</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-13"
+                >
+                  <p class="c-slot__name">三月のドア</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">18:10-19:00</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--signal p-timetable__slot p-timetable__slot--signal-14"
+                >
+                  <p class="c-slot__name">湾岸ソーダ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">18:20-19:30</span>
+                  </p>
+                </li>
+              </ul>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-1"
+              ></span>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-2"
+              ></span>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-3"
+              ></span>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-4"
+              ></span>
+              <span
+                class="p-timetable__cell p-timetable__cell--signal-5"
+              ></span>
+            </div>
+            <div class="p-timetable__row p-timetable__row--ultra">
+              <div class="p-timetable__stage p-timetable__stage--ultra">
+                <picture
+                  ><source
+                    media="(max-width: 767px)"
+                    srcset="./image/timetable-stage-ultra-sp.svg"
+                    width="70"
+                    height="30" />
+                  <img
+                    class="p-timetable__stage-image p-timetable__stage-image--ultra"
+                    src="./image/timetable-stage-ultra-pc.svg"
+                    alt="ULTRA STAGE"
+                    width="110"
+                    height="47"
+                    loading="lazy"
+                /></picture>
+                <span class="p-timetable__stage-label" aria-hidden="true"
+                  >STAGE</span
+                >
+                <span class="p-timetable__open-box"></span>
+                <span class="p-timetable__open">OPEN 10:45</span>
+              </div>
+              <ul
+                class="p-timetable__axis p-timetable__axis--ultra"
+                aria-hidden="true"
+              >
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">11:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">12:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">13:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">14:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">15:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">16:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">17:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">18:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">19:00</span>
+                </li>
+              </ul>
+              <ul class="p-timetable__list">
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-01"
+                >
+                  <p class="c-slot__name">夜汽車クラブ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">11:00-11:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-02"
+                >
+                  <p class="c-slot__name">湾岸ソーダ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">11:45-12:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-03"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    PAPER MOON
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">12:00-12:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-04"
+                >
+                  <p class="c-slot__name">ハレノヒ楽団</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">12:45-13:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-05"
+                >
+                  <p class="c-slot__name">ナイトメトロ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V LIVE</span>
+                    <span class="c-slot__time">13:00-13:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-06"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    BLUE TARP
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">13:45-14:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-07"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    FLOAT SIGNAL
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">14:00-14:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-08"
+                >
+                  <p class="c-slot__name">三月のドア</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">14:45-15:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-09"
+                >
+                  <p class="c-slot__name c-slot__name--small">
+                    東雲エレクトリック
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">15:00-15:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-10"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    TIDE MACHINE
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">15:45-16:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-11"
+                >
+                  <p class="c-slot__name">クジラ商会</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">16:00-16:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-12"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    MOSS GARDEN
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">16:45-17:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-13"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    SLOW BOAT
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">17:00-17:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-14"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    MOSS GARDEN
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">17:45-18:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-15"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    KIOSK RADIO
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">18:00-18:45</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-16"
+                >
+                  <p class="c-slot__name">ヒカリゴケ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">18:45-19:30</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--ultra p-timetable__slot p-timetable__slot--ultra-17"
+                >
+                  <p class="c-slot__name">十七時の合図</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">19:00-19:45</span>
+                  </p>
+                </li>
+              </ul>
+              <span class="p-timetable__cell p-timetable__cell--ultra-1"></span>
+              <span class="p-timetable__cell p-timetable__cell--ultra-2"></span>
+            </div>
+            <div class="p-timetable__row p-timetable__row--acid">
+              <div class="p-timetable__stage p-timetable__stage--acid">
+                <picture
+                  ><source
+                    media="(max-width: 767px)"
+                    srcset="./image/timetable-stage-acid-sp.svg"
+                    width="59"
+                    height="30" />
+                  <img
+                    class="p-timetable__stage-image p-timetable__stage-image--acid"
+                    src="./image/timetable-stage-acid-pc.svg"
+                    alt="ACID STAGE"
+                    width="93"
+                    height="47"
+                    loading="lazy"
+                /></picture>
+                <span class="p-timetable__stage-label" aria-hidden="true"
+                  >STAGE</span
+                >
+                <span class="p-timetable__open-box"></span>
+                <span class="p-timetable__open">OPEN 10:45</span>
+              </div>
+              <ul
+                class="p-timetable__axis p-timetable__axis--acid"
+                aria-hidden="true"
+              >
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">11:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">12:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">13:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">14:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">15:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">16:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">17:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">18:00</span>
+                </li>
+                <li class="p-timetable__axis-item">
+                  <span class="p-timetable__axis-label">19:00</span>
+                </li>
+              </ul>
+              <ul class="p-timetable__list">
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-01"
+                >
+                  <p class="c-slot__name">くじら座</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">11:00-11:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-02"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    NEON FERRY
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">11:40-12:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-03"
+                >
+                  <p class="c-slot__name">夜汽車クラブ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">12:00-12:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-04"
+                >
+                  <p class="c-slot__name">湾岸ソーダ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">12:40-13:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-05"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    PAPER MOON
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">13:00-13:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-06"
+                >
+                  <p class="c-slot__name">ハレノヒ楽団</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">13:40-14:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-07"
+                >
+                  <p class="c-slot__name">ナイトメトロ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">14:00-14:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-08"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    BLUE TARP
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">14:40-15:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-09"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    FLOAT SIGNAL
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">15:00-15:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-10"
+                >
+                  <p class="c-slot__name">三月のドア</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">15:40-16:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-11"
+                >
+                  <p class="c-slot__name c-slot__name--small">
+                    東雲エレクトリック
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">16:00-16:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-12"
+                >
+                  <p class="c-slot__name">クジラ商会</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">A/V</span>
+                    <span class="c-slot__time">16:40-17:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-13"
+                >
+                  <p class="c-slot__name">ナイトメトロ</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">17:00-17:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-14"
+                >
+                  <p class="c-slot__name">ハレノヒ楽団</p>
+                  <p class="c-slot__meta">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">17:40-18:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-15"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    FLOAT SIGNAL
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">18:00-18:40</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-16"
+                >
+                  <p class="c-slot__name c-slot__name--en-small">
+                    TIDE MACHINE
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">LIVE</span>
+                    <span class="c-slot__time">18:40-19:20</span>
+                  </p>
+                </li>
+                <li
+                  class="c-slot c-slot--acid p-timetable__slot p-timetable__slot--acid-17"
+                >
+                  <p
+                    class="c-slot__name c-slot__name--en c-slot__name--sp-small"
+                  >
+                    BLUE TARP
+                  </p>
+                  <p class="c-slot__meta c-slot__meta--sp-small">
+                    <span class="c-slot__genre">DJ SET</span>
+                    <span class="c-slot__time">19:00-19:40</span>
+                  </p>
+                </li>
+              </ul>
+              <span class="p-timetable__cell p-timetable__cell--acid-1"></span>
+              <span class="p-timetable__cell p-timetable__cell--acid-2"></span>
+            </div>
+          </div>
+          <div class="p-timetable__road">
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/timetable-road-sp.png"
+                width="375"
+                height="110" />
+              <img
+                class="p-timetable__road-image"
+                src="./image/timetable-road-pc.png"
+                alt=""
+                width="1440"
+                height="176"
+                loading="lazy"
+            /></picture>
+          </div>
+          <p class="p-timetable__notes">
+            ※ 出演時刻・ステージは変更になる場合があります。<br />※
+            各ステージの入場状況は会場内サインをご確認ください。
+          </p>
+        </div>
+      </section>
+
+      <!-- 05 STAGES（PC 2:20 / SP 338:7） -->
+      <section class="p-stages" id="stages">
+        <div class="p-stages__inner">
+          <p class="p-stages__tag">
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/stages-tag-sp.svg"
+                width="130"
+                height="55" />
+              <img
+                class="p-stages__tag-image"
+                src="./image/stages-tag-pc.svg"
+                alt="STAGES"
+                width="185"
+                height="78"
+                loading="lazy"
+            /></picture>
+          </p>
+          <h2 class="p-stages__title">
+            <picture
+              ><source
+                media="(max-width: 767px)"
+                srcset="./image/stages-title-sp.svg"
+                width="336"
+                height="131" />
+              <img
+                class="p-stages__title-image"
+                src="./image/stages-title-pc.svg"
+                alt="三つの音が、夜を塗り分ける。"
+                width="1314"
+                height="130"
+                loading="lazy"
+            /></picture>
+          </h2>
+          <ul class="p-stages__list">
+            <li class="p-stages__panel p-stages__panel--signal">
+              <img
+                class="p-stages__panel-image"
+                src="./image/stages-panel-signal.png"
+                alt=""
+                width="443"
+                height="706"
+                loading="lazy"
+              />
+              <h3 class="p-stages__name p-stages__name--signal">
+                <img
+                  class="p-stages__name-image"
+                  src="./image/stages-name-signal.svg"
+                  alt="SIGNAL"
+                  width="342"
+                  height="112"
+                  loading="lazy"
+                />
+              </h3>
+              <span class="p-stages__swatch p-stages__swatch--signal"></span>
+              <p class="p-stages__label">シグナル・ステージ</p>
+              <span class="p-stages__rule p-stages__rule--first"></span>
+              <span class="p-stages__rule p-stages__rule--second"></span>
+              <p class="p-stages__text">
+                輪郭の鋭いビートが、<br />街の残響を切り取る。<br />青い光が合図になる。
+              </p>
+              <p class="p-stages__capacity p-stages__capacity--signal">
+                <img
+                  class="p-stages__capacity-image"
+                  src="./image/stages-capacity-signal.svg"
+                  alt="8,400人"
+                  width="190"
+                  height="73"
+                  loading="lazy"
+                />
+              </p>
+            </li>
+            <li class="p-stages__panel p-stages__panel--ultra">
+              <img
+                class="p-stages__panel-image"
+                src="./image/stages-panel-ultra.png"
+                alt=""
+                width="443"
+                height="706"
+                loading="lazy"
+              />
+              <h3 class="p-stages__name p-stages__name--ultra">
+                <img
+                  class="p-stages__name-image"
+                  src="./image/stages-name-ultra.svg"
+                  alt="ULTRA"
+                  width="298"
+                  height="110"
+                  loading="lazy"
+                />
+              </h3>
+              <span class="p-stages__swatch p-stages__swatch--ultra"></span>
+              <p class="p-stages__label">ウルトラ・ステージ</p>
+              <span class="p-stages__rule p-stages__rule--first"></span>
+              <span class="p-stages__rule p-stages__rule--second"></span>
+              <p class="p-stages__text">
+                低音の波が重なり、<br />広場の空気を押し広げる。<br />熱をそのまま音にする。
+              </p>
+              <p class="p-stages__capacity p-stages__capacity--ultra">
+                <img
+                  class="p-stages__capacity-image"
+                  src="./image/stages-capacity-ultra.svg"
+                  alt="12,000人"
+                  width="217"
+                  height="73"
+                  loading="lazy"
+                />
+              </p>
+            </li>
+            <li class="p-stages__panel p-stages__panel--acid">
+              <img
+                class="p-stages__panel-image"
+                src="./image/stages-panel-acid.png"
+                alt=""
+                width="443"
+                height="706"
+                loading="lazy"
+              />
+              <h3 class="p-stages__name p-stages__name--acid">
+                <img
+                  class="p-stages__name-image"
+                  src="./image/stages-name-acid.svg"
+                  alt="ACID"
+                  width="223"
+                  height="112"
+                  loading="lazy"
+                />
+              </h3>
+              <span class="p-stages__swatch p-stages__swatch--acid"></span>
+              <p class="p-stages__label">アシッド・ステージ</p>
+              <span class="p-stages__rule p-stages__rule--first"></span>
+              <span class="p-stages__rule p-stages__rule--second"></span>
+              <p class="p-stages__text">
+                歪んだ旋律と閃光が、<br />夜の境界をほどいていく。<br />最後の一音まで鮮烈に。
+              </p>
+              <p class="p-stages__capacity p-stages__capacity--acid">
+                <img
+                  class="p-stages__capacity-image"
+                  src="./image/stages-capacity-acid.svg"
+                  alt="6,200人"
+                  width="190"
+                  height="73"
+                  loading="lazy"
+                />
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 06 MAP（PC 2:21 / SP 338:8） -->
+      <section class="p-map" id="map">
+        <div class="p-map__inner">
+          <p class="p-map__tag"><picture><source media="(max-width: 767px)" srcset="./image/map-tag-sp.svg" width="100" height="17" /><img class="p-map__tag-image" src="./image/map-tag-pc.svg" alt="VENUE MAP" width="117" height="20" loading="lazy" /></picture></p>
+          <h2 class="p-map__title"><picture><source media="(max-width: 767px)" srcset="./image/map-title-sp.svg" width="327" height="134" /><img class="p-map__title-image" src="./image/map-title-pc.svg" alt="海辺の一日を、迷わずめぐる。" width="945" height="81" loading="lazy" /></picture></h2>
+          <p class="p-map__lead">三つのステージと市をつなぐ、海辺の会場案内。<br class="p-map__lead-br" />番号ピンを目印に、好きな場所へ歩いてください。</p>
+          <img class="p-map__image" src="./image/map-venue.png" alt="会場マップ（番号ピン 01〜09：シグナル・ウルトラ・アシッドの各ステージ、フードエリア、マーケット、入口、休憩所、トイレ、シーサイドデッキ）" width="1184" height="709" loading="lazy" />
+          <span class="p-map__divider"></span>
+          <ul class="p-map__legend">
+            <li class="p-map__item p-map__item--01">
+              <span class="p-map__pin p-map__pin--signal"><picture><source media="(max-width: 767px)" srcset="./image/map-pin-signal-sp.svg" width="37" height="37" /><img class="p-map__pin-image" src="./image/map-pin-signal-pc.svg" alt="" width="56" height="56" loading="lazy" /></picture><span class="p-map__pin-number">01</span></span>
+              <span class="p-map__legend-label p-map__legend-label--signal"><picture><source media="(max-width: 767px)" srcset="./image/map-legend-signal-sp.svg" width="107" height="16" /><img class="p-map__legend-image" src="./image/map-legend-signal-pc.svg" alt="SIGNAL STAGE" width="130" height="20" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-map__item p-map__item--02">
+              <span class="p-map__pin p-map__pin--ultra"><picture><source media="(max-width: 767px)" srcset="./image/map-pin-ultra-sp.svg" width="37" height="37" /><img class="p-map__pin-image" src="./image/map-pin-ultra-pc.svg" alt="" width="56" height="56" loading="lazy" /></picture><span class="p-map__pin-number">02</span></span>
+              <span class="p-map__legend-label p-map__legend-label--ultra"><picture><source media="(max-width: 767px)" srcset="./image/map-legend-ultra-sp.svg" width="99" height="16" /><img class="p-map__legend-image" src="./image/map-legend-ultra-pc.svg" alt="ULTRA STAGE" width="121" height="20" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-map__item p-map__item--03">
+              <span class="p-map__pin p-map__pin--acid"><picture><source media="(max-width: 767px)" srcset="./image/map-pin-acid-sp.svg" width="37" height="37" /><img class="p-map__pin-image" src="./image/map-pin-acid-pc.svg" alt="" width="56" height="56" loading="lazy" /></picture><span class="p-map__pin-number">03</span></span>
+              <span class="p-map__legend-label p-map__legend-label--acid"><picture><source media="(max-width: 767px)" srcset="./image/map-legend-acid-sp.svg" width="87" height="16" /><img class="p-map__legend-image" src="./image/map-legend-acid-pc.svg" alt="ACID STAGE" width="106" height="20" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-map__item p-map__item--04">
+              <span class="p-map__pin p-map__pin--signal"><picture><source media="(max-width: 767px)" srcset="./image/map-pin-signal-sp.svg" width="37" height="37" /><img class="p-map__pin-image" src="./image/map-pin-signal-pc.svg" alt="" width="56" height="56" loading="lazy" /></picture><span class="p-map__pin-number">04</span></span>
+              <span class="p-map__legend-label p-map__legend-label--food"><picture><source media="(max-width: 767px)" srcset="./image/map-legend-food-sp.svg" width="84" height="16" /><img class="p-map__legend-image" src="./image/map-legend-food-pc.svg" alt="FOOD AREA" width="102" height="20" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-map__item p-map__item--05">
+              <span class="p-map__pin p-map__pin--plum"><picture><source media="(max-width: 767px)" srcset="./image/map-pin-plum-sp.svg" width="37" height="37" /><img class="p-map__pin-image" src="./image/map-pin-plum-pc.svg" alt="" width="56" height="56" loading="lazy" /></picture><span class="p-map__pin-number">05</span></span>
+              <span class="p-map__legend-label p-map__legend-label--market"><picture><source media="(max-width: 767px)" srcset="./image/map-legend-market-sp.svg" width="65" height="16" /><img class="p-map__legend-image" src="./image/map-legend-market-pc.svg" alt="MARKET" width="79" height="20" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-map__item p-map__item--06">
+              <span class="p-map__pin p-map__pin--acid"><picture><source media="(max-width: 767px)" srcset="./image/map-pin-acid-sp.svg" width="37" height="37" /><img class="p-map__pin-image" src="./image/map-pin-acid-pc.svg" alt="" width="56" height="56" loading="lazy" /></picture><span class="p-map__pin-number">06</span></span>
+              <span class="p-map__legend-label p-map__legend-label--entrance"><picture><source media="(max-width: 767px)" srcset="./image/map-legend-entrance-sp.svg" width="80" height="16" /><img class="p-map__legend-image" src="./image/map-legend-entrance-pc.svg" alt="ENTRANCE" width="98" height="20" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-map__item p-map__item--07">
+              <span class="p-map__pin p-map__pin--ultra"><picture><source media="(max-width: 767px)" srcset="./image/map-pin-ultra-sp.svg" width="37" height="37" /><img class="p-map__pin-image" src="./image/map-pin-ultra-pc.svg" alt="" width="56" height="56" loading="lazy" /></picture><span class="p-map__pin-number">07</span></span>
+              <span class="p-map__legend-label p-map__legend-label--rest"><picture><source media="(max-width: 767px)" srcset="./image/map-legend-rest-sp.svg" width="81" height="16" /><img class="p-map__legend-image" src="./image/map-legend-rest-pc.svg" alt="REST AREA" width="99" height="20" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-map__item p-map__item--08">
+              <span class="p-map__pin p-map__pin--ultra"><picture><source media="(max-width: 767px)" srcset="./image/map-pin-ultra-sp.svg" width="37" height="37" /><img class="p-map__pin-image" src="./image/map-pin-ultra-pc.svg" alt="" width="56" height="56" loading="lazy" /></picture><span class="p-map__pin-number">08</span></span>
+              <span class="p-map__legend-label p-map__legend-label--toilets"><picture><source media="(max-width: 767px)" srcset="./image/map-legend-toilets-sp.svg" width="62" height="16" /><img class="p-map__legend-image" src="./image/map-legend-toilets-pc.svg" alt="TOILETS" width="76" height="20" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-map__item p-map__item--09">
+              <span class="p-map__pin p-map__pin--plum"><picture><source media="(max-width: 767px)" srcset="./image/map-pin-plum-sp.svg" width="37" height="37" /><img class="p-map__pin-image" src="./image/map-pin-plum-pc.svg" alt="" width="56" height="56" loading="lazy" /></picture><span class="p-map__pin-number">09</span></span>
+              <span class="p-map__legend-label p-map__legend-label--deck"><picture><source media="(max-width: 767px)" srcset="./image/map-legend-deck-sp.svg" width="107" height="16" /><img class="p-map__legend-image" src="./image/map-legend-deck-pc.svg" alt="SEASIDE DECK" width="131" height="20" loading="lazy" /></picture></span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 07 MARKET（PC 2:22 / SP 338:9） -->
+      <section class="p-market" id="market">
+        <div class="p-market__inner">
+          <img class="p-market__ribbon" src="./image/market-ribbon.png" alt="" width="1536" height="257" loading="lazy" />
+          <p class="p-market__tag"><picture><source media="(max-width: 767px)" srcset="./image/market-tag-sp.svg" width="175" height="79" /><img class="p-market__tag-image" src="./image/market-tag-pc.svg" alt="FOOD &amp; MARKET" width="566" height="74" loading="lazy" /></picture></p>
+          <h2 class="p-market__title"><picture><source media="(max-width: 767px)" srcset="./image/market-title-sp.svg" width="327" height="114" /><img class="p-market__title-image" src="./image/market-title-pc.svg" alt="ひらけた広場に、五つの味が並ぶ。" width="679" height="48" loading="lazy" /></picture></h2>
+          <p class="p-market__lead">じりじりと焼ける音、ふいに立ちのぼる香り、そっと手渡される一皿。<br class="p-market__lead-br" />ステージの合間に立ち寄れる、小さな市場です。</p>
+          <ul class="p-market__list">
+            <li class="p-market__stall p-market__stall--1">
+              <img class="p-market__stall-image" src="./image/market-stall-1.png" alt="" width="276" height="398" loading="lazy" />
+              <h3 class="p-market__stall-name p-market__stall-name--1"><picture><source media="(max-width: 767px)" srcset="./image/market-stall-name-1-sp.svg" width="77" height="17" /><img class="p-market__stall-name-image" src="./image/market-stall-name-1-pc.svg" alt="朱窯サンド" width="119" height="26" loading="lazy" /></picture></h3>
+              <p class="p-market__stall-caption p-market__stall-caption--1">焼き野菜と平焼きパン</p>
+            </li>
+            <li class="p-market__stall p-market__stall--2">
+              <img class="p-market__stall-image" src="./image/market-stall-2.png" alt="" width="281" height="398" loading="lazy" />
+              <h3 class="p-market__stall-name p-market__stall-name--2"><picture><source media="(max-width: 767px)" srcset="./image/market-stall-name-2-sp.svg" width="77" height="17" /><img class="p-market__stall-name-image" src="./image/market-stall-name-2-pc.svg" alt="青環ソーダ" width="120" height="26" loading="lazy" /></picture></h3>
+              <p class="p-market__stall-caption p-market__stall-caption--2">柑橘とハーブの炭酸</p>
+            </li>
+            <li class="p-market__stall p-market__stall--3">
+              <img class="p-market__stall-image" src="./image/market-stall-3.png" alt="" width="274" height="401" loading="lazy" />
+              <h3 class="p-market__stall-name p-market__stall-name--3"><picture><source media="(max-width: 767px)" srcset="./image/market-stall-name-3-sp.svg" width="61" height="17" /><img class="p-market__stall-name-image" src="./image/market-stall-name-3-pc.svg" alt="紫台包子" width="95" height="26" loading="lazy" /></picture></h3>
+              <p class="p-market__stall-caption p-market__stall-caption--3">蒸したての包子</p>
+            </li>
+            <li class="p-market__stall p-market__stall--4">
+              <img class="p-market__stall-image" src="./image/market-stall-4.png" alt="" width="274" height="400" loading="lazy" />
+              <h3 class="p-market__stall-name p-market__stall-name--4"><picture><source media="(max-width: 767px)" srcset="./image/market-stall-name-4-sp.svg" width="76" height="17" /><img class="p-market__stall-name-image" src="./image/market-stall-name-4-pc.svg" alt="白庭スープ" width="118" height="26" loading="lazy" /></picture></h3>
+              <p class="p-market__stall-caption p-market__stall-caption--4">季節野菜の温かい椀</p>
+            </li>
+            <li class="p-market__stall p-market__stall--5">
+              <img class="p-market__stall-image" src="./image/market-stall-5.png" alt="" width="271" height="400" loading="lazy" />
+              <h3 class="p-market__stall-name p-market__stall-name--5"><picture><source media="(max-width: 767px)" srcset="./image/market-stall-name-5-sp.svg" width="76" height="17" /><img class="p-market__stall-name-image" src="./image/market-stall-name-5-pc.svg" alt="火輪菓子店" width="118" height="26" loading="lazy" /></picture></h3>
+              <p class="p-market__stall-caption p-market__stall-caption--5">焼き菓子と甘い一皿</p>
+            </li>
+          </ul>
+          <p class="p-market__note">※ 販売内容は当日の仕入れにより変わります。</p>
+          <a class="p-market__link" href="#"><picture><source media="(max-width: 767px)" srcset="./image/market-link-sp.svg" width="190" height="22" /><img class="p-market__link-image" src="./image/market-link-pc.svg" alt="出店一覧を見る" width="224" height="26" loading="lazy" /></picture></a>
+        </div>
+      </section>
+
+      <!-- 08 TICKET（PC 2:23 / SP 338:10） -->
+      <section class="p-ticket" id="ticket">
+        <div class="p-ticket__inner">
+          <img class="p-ticket__decor p-ticket__decor--4" src="./image/ticket-decor-4.png" alt="" width="501" height="178" loading="lazy" />
+          <img class="p-ticket__decor p-ticket__decor--2" src="./image/ticket-decor-2.png" alt="" width="181" height="188" loading="lazy" />
+          <img class="p-ticket__decor p-ticket__decor--1" src="./image/ticket-decor-1.png" alt="" width="82" height="163" loading="lazy" />
+          <span class="p-ticket__tag-box p-ticket__tag-box--outer"></span>
+          <span class="p-ticket__tag-box p-ticket__tag-box--inner"></span>
+          <p class="p-ticket__tag"><picture><source media="(max-width: 767px)" srcset="./image/ticket-tag-sp.svg" width="146" height="44" /><img class="p-ticket__tag-image" src="./image/ticket-tag-pc.svg" alt="TICKET" width="187" height="57" loading="lazy" /></picture></p>
+          <h2 class="p-ticket__title"><picture><source media="(max-width: 767px)" srcset="./image/ticket-title-sp.svg" width="337" height="181" /><img class="p-ticket__title-image" src="./image/ticket-title-pc.svg" alt="音の余白を、二日分。" width="1170" height="212" loading="lazy" /></picture></h2>
+          <ul class="p-ticket__list">
+            <li class="p-ticket__card p-ticket__card--1day">
+              <span class="p-ticket__card-plate"></span>
+              <img class="p-ticket__card-shape" src="./image/ticket-card.svg" alt="" width="413" height="424" loading="lazy" />
+              <h3 class="p-ticket__card-name p-ticket__card-name--1day"><img class="p-ticket__card-name-image" src="./image/ticket-name-1day.svg" alt="1DAY" width="242" height="112" loading="lazy" /></h3>
+              <span class="p-ticket__card-perforation"><img class="p-ticket__card-perforation-image" src="./image/ticket-perforation.svg" alt="" width="335" height="6" loading="lazy" /></span>
+              <span class="p-ticket__card-price"><img class="p-ticket__card-price-image" src="./image/ticket-price-1day.svg" alt="9,800" width="238" height="104" loading="lazy" /></span>
+              <span class="p-ticket__card-yen"><img class="p-ticket__card-yen-image" src="./image/ticket-yen.svg" alt="円" width="45" height="62" loading="lazy" /></span>
+              <p class="p-ticket__card-tax">税<br />込</p>
+              <span class="p-ticket__card-rule"></span>
+              <p class="p-ticket__card-caption">全ステージ入場 / 当日のみ有効 / 再入場可</p>
+            </li>
+            <li class="p-ticket__card p-ticket__card--2day">
+              <span class="p-ticket__card-plate"></span>
+              <img class="p-ticket__card-shape" src="./image/ticket-card.svg" alt="" width="413" height="424" loading="lazy" />
+              <h3 class="p-ticket__card-name p-ticket__card-name--2day"><img class="p-ticket__card-name-image" src="./image/ticket-name-2day.svg" alt="2DAY" width="220" height="100" loading="lazy" /></h3>
+              <span class="p-ticket__card-perforation"><img class="p-ticket__card-perforation-image" src="./image/ticket-perforation.svg" alt="" width="335" height="6" loading="lazy" /></span>
+              <span class="p-ticket__card-price"><img class="p-ticket__card-price-image" src="./image/ticket-price-2day.svg" alt="17,600" width="238" height="104" loading="lazy" /></span>
+              <span class="p-ticket__card-yen"><img class="p-ticket__card-yen-image" src="./image/ticket-yen.svg" alt="円" width="45" height="62" loading="lazy" /></span>
+              <p class="p-ticket__card-tax">税<br />込</p>
+              <span class="p-ticket__card-rule"></span>
+              <p class="p-ticket__card-caption">両日全ステージ / 優先入場レーン / 記念パス付</p>
+              <img class="p-ticket__card-ribbon" src="./image/ticket-ribbon.png" alt="" width="394" height="82" loading="lazy" />
+              <span class="p-ticket__card-ribbon-label"><img class="p-ticket__card-ribbon-label-image" src="./image/ticket-ribbon-label.svg" alt="おすすめ" width="160" height="34" loading="lazy" /></span>
+            </li>
+            <li class="p-ticket__card p-ticket__card--student">
+              <span class="p-ticket__card-plate"></span>
+              <img class="p-ticket__card-shape" src="./image/ticket-card.svg" alt="" width="413" height="424" loading="lazy" />
+              <h3 class="p-ticket__card-name p-ticket__card-name--student"><img class="p-ticket__card-name-image" src="./image/ticket-name-student.svg" alt="STUDENT 2DAY" width="322" height="76" loading="lazy" /></h3>
+              <span class="p-ticket__card-perforation"><img class="p-ticket__card-perforation-image" src="./image/ticket-perforation.svg" alt="" width="335" height="6" loading="lazy" /></span>
+              <span class="p-ticket__card-price"><img class="p-ticket__card-price-image" src="./image/ticket-price-student.svg" alt="12,000" width="238" height="104" loading="lazy" /></span>
+              <span class="p-ticket__card-yen"><img class="p-ticket__card-yen-image" src="./image/ticket-yen.svg" alt="円" width="45" height="62" loading="lazy" /></span>
+              <p class="p-ticket__card-tax">税<br />込</p>
+              <span class="p-ticket__card-rule"></span>
+              <p class="p-ticket__card-caption">学生証提示必須 / 両日入場可 / 枚数限定</p>
+            </li>
+          </ul>
+          <span class="p-ticket__notes-rule"></span>
+          <div class="p-ticket__notes"><p>※ 内容は予告なく変更する場合があります。</p><p>※ 入場時に本人確認を行う場合があります。転売券は無効です。</p></div>
+        </div>
+      </section>
+
+      <!-- 09 ACCESS（PC 2:24 / SP 338:11） -->
+      <section class="p-access" id="access">
+        <div class="p-access__inner">
+          <div class="p-access__header"><picture><source media="(max-width: 767px)" srcset="./image/access-header-sp.png" width="750" height="640" /><img class="p-access__header-image" src="./image/access-header-pc.png" alt="" width="1536" height="341" loading="lazy" /></picture></div>
+          <p class="p-access__tag"><picture><source media="(max-width: 767px)" srcset="./image/access-tag-sp.svg" width="94" height="23" /><img class="p-access__tag-image" src="./image/access-tag-pc.svg" alt="ACCESS" width="120" height="29" loading="lazy" /></picture></p>
+          <h2 class="p-access__title"><picture><source media="(max-width: 767px)" srcset="./image/access-title-sp.svg" width="331" height="117" /><img class="p-access__title-image" src="./image/access-title-pc.svg" alt="音の鳴る場所へ、街をつないで。" width="935" height="83" loading="lazy" /></picture></h2>
+          <p class="p-access__lead">海辺の会場まで、四つの行き方をまとめました。<br class="p-access__lead-br" />時間と景色に合わせて、好きな道を選んでください。</p>
+          <img class="p-access__route" src="./image/access-route.png" alt="会場までの路線図（中央駅・北口・港町駅・臨海公園・会場）" width="830" height="652" loading="lazy" />
+          <div class="p-access__table">
+            <ul class="p-access__list">
+              <li class="p-access__row p-access__row--train">
+                <img class="p-access__row-icon" src="./image/access-icon-train.png" alt="" width="153" height="122" loading="lazy" />
+                <span class="p-access__row-rule"></span>
+                <span class="p-access__row-vrule"></span>
+                <h3 class="p-access__row-name p-access__row-name--train"><picture><source media="(max-width: 767px)" srcset="./image/access-name-train-sp.svg" width="56" height="29" /><img class="p-access__row-name-image" src="./image/access-name-train-pc.svg" alt="電車" width="90" height="46" loading="lazy" /></picture></h3>
+                <p class="p-access__row-caption">中央駅から港町駅まで</p>
+                <span class="p-access__row-yaku"><picture><source media="(max-width: 767px)" srcset="./image/access-yaku-sp.svg" width="16" height="21" /><img class="p-access__row-yaku-image" src="./image/access-yaku-pc.svg" alt="約" width="29" height="38" loading="lazy" /></picture></span>
+                <span class="p-access__row-min"><picture><source media="(max-width: 767px)" srcset="./image/access-min-train-sp.svg" width="38" height="38" /><img class="p-access__row-min-image" src="./image/access-min-train-pc.svg" alt="18" width="61" height="61" loading="lazy" /></picture></span>
+                <span class="p-access__row-fun"><picture><source media="(max-width: 767px)" srcset="./image/access-fun-sp.svg" width="16" height="21" /><img class="p-access__row-fun-image" src="./image/access-fun-pc.svg" alt="分" width="30" height="38" loading="lazy" /></picture></span>
+              </li>
+              <li class="p-access__row p-access__row--bus">
+                <img class="p-access__row-icon" src="./image/access-icon-bus.png" alt="" width="153" height="122" loading="lazy" />
+                <span class="p-access__row-rule"></span>
+                <span class="p-access__row-vrule"></span>
+                <h3 class="p-access__row-name p-access__row-name--bus"><picture><source media="(max-width: 767px)" srcset="./image/access-name-bus-sp.svg" width="105" height="25" /><img class="p-access__row-name-image" src="./image/access-name-bus-pc.svg" alt="シャトルバス" width="169" height="41" loading="lazy" /></picture></h3>
+                <p class="p-access__row-caption">北口から20分間隔</p>
+                <span class="p-access__row-yaku"><picture><source media="(max-width: 767px)" srcset="./image/access-yaku-sp.svg" width="16" height="21" /><img class="p-access__row-yaku-image" src="./image/access-yaku-pc.svg" alt="約" width="29" height="38" loading="lazy" /></picture></span>
+                <span class="p-access__row-min"><picture><source media="(max-width: 767px)" srcset="./image/access-min-bus-sp.svg" width="38" height="38" /><img class="p-access__row-min-image" src="./image/access-min-bus-pc.svg" alt="12" width="61" height="61" loading="lazy" /></picture></span>
+                <span class="p-access__row-fun"><picture><source media="(max-width: 767px)" srcset="./image/access-fun-sp.svg" width="16" height="21" /><img class="p-access__row-fun-image" src="./image/access-fun-pc.svg" alt="分" width="30" height="38" loading="lazy" /></picture></span>
+              </li>
+              <li class="p-access__row p-access__row--bike">
+                <img class="p-access__row-icon" src="./image/access-icon-bike.png" alt="" width="153" height="122" loading="lazy" />
+                <span class="p-access__row-rule"></span>
+                <span class="p-access__row-vrule"></span>
+                <h3 class="p-access__row-name p-access__row-name--bike"><picture><source media="(max-width: 767px)" srcset="./image/access-name-bike-sp.svg" width="84" height="29" /><img class="p-access__row-name-image" src="./image/access-name-bike-pc.svg" alt="自転車" width="136" height="46" loading="lazy" /></picture></h3>
+                <p class="p-access__row-caption">海沿いの専用レーン</p>
+                <span class="p-access__row-yaku"><picture><source media="(max-width: 767px)" srcset="./image/access-yaku-sp.svg" width="16" height="21" /><img class="p-access__row-yaku-image" src="./image/access-yaku-pc.svg" alt="約" width="29" height="38" loading="lazy" /></picture></span>
+                <span class="p-access__row-min"><picture><source media="(max-width: 767px)" srcset="./image/access-min-bike-sp.svg" width="38" height="38" /><img class="p-access__row-min-image" src="./image/access-min-bike-pc.svg" alt="25" width="61" height="61" loading="lazy" /></picture></span>
+                <span class="p-access__row-fun"><picture><source media="(max-width: 767px)" srcset="./image/access-fun-sp.svg" width="16" height="21" /><img class="p-access__row-fun-image" src="./image/access-fun-pc.svg" alt="分" width="30" height="38" loading="lazy" /></picture></span>
+              </li>
+              <li class="p-access__row p-access__row--walk">
+                <img class="p-access__row-icon" src="./image/access-icon-walk.png" alt="" width="153" height="122" loading="lazy" />
+                <span class="p-access__row-vrule"></span>
+                <h3 class="p-access__row-name p-access__row-name--walk"><picture><source media="(max-width: 767px)" srcset="./image/access-name-walk-sp.svg" width="56" height="28" /><img class="p-access__row-name-image" src="./image/access-name-walk-pc.svg" alt="徒歩" width="91" height="45" loading="lazy" /></picture></h3>
+                <p class="p-access__row-caption">港町駅から案内表示あり</p>
+                <span class="p-access__row-yaku"><picture><source media="(max-width: 767px)" srcset="./image/access-yaku-sp.svg" width="16" height="21" /><img class="p-access__row-yaku-image" src="./image/access-yaku-pc.svg" alt="約" width="29" height="38" loading="lazy" /></picture></span>
+                <span class="p-access__row-min"><picture><source media="(max-width: 767px)" srcset="./image/access-min-walk-sp.svg" width="38" height="38" /><img class="p-access__row-min-image" src="./image/access-min-walk-pc.svg" alt="35" width="61" height="61" loading="lazy" /></picture></span>
+                <span class="p-access__row-fun"><picture><source media="(max-width: 767px)" srcset="./image/access-fun-sp.svg" width="16" height="21" /><img class="p-access__row-fun-image" src="./image/access-fun-pc.svg" alt="分" width="30" height="38" loading="lazy" /></picture></span>
+              </li>
+            </ul>
+          </div>
+          <div class="p-access__notes"><p>※ 会場に駐車場はありません</p><p>※ 終演後は臨時シャトルバスを運行します</p></div>
+        </div>
+      </section>
+
+      <!-- 10 NOTES（PC 2:25 / SP 338:12） -->
+      <section class="p-notes" id="notes">
+        <div class="p-notes__inner">
+          <img class="p-notes__background" src="./image/notes-bg.png" alt="" width="1536" height="1024" loading="lazy" />
+          <img class="p-notes__band" src="./image/notes-band-sp.svg" alt="" width="375" height="318" loading="lazy" />
+          <span class="p-notes__check-plate"></span>
+          <p class="p-notes__tag"><picture><source media="(max-width: 767px)" srcset="./image/notes-tag-sp.svg" width="71" height="24" /><img class="p-notes__tag-image" src="./image/notes-tag-pc.svg" alt="NOTES" width="83" height="28" loading="lazy" /></picture></p>
+          <h2 class="p-notes__title"><picture><source media="(max-width: 767px)" srcset="./image/notes-title-sp.svg" width="250" height="156" /><img class="p-notes__title-image" src="./image/notes-title-pc.svg" alt="持ち物とお願い" width="499" height="79" loading="lazy" /></picture></h2>
+          <span class="p-notes__badge p-notes__badge--check"><picture><source media="(max-width: 767px)" srcset="./image/notes-badge-check-sp.svg" width="55" height="18" /><img class="p-notes__badge-image" src="./image/notes-badge-check-pc.svg" alt="CHECK" width="76" height="25" loading="lazy" /></picture></span>
+          <span class="p-notes__badge p-notes__badge--01"><picture><source media="(max-width: 767px)" srcset="./image/notes-badge-01-sp.svg" width="23" height="24" /><img class="p-notes__badge-image" src="./image/notes-badge-01-pc.svg" alt="01" width="32" height="34" loading="lazy" /></picture></span>
+          <h3 class="p-notes__heading p-notes__heading--bring"><picture><source media="(max-width: 767px)" srcset="./image/notes-label-bring-sp.svg" width="167" height="25" /><img class="p-notes__heading-image" src="./image/notes-label-bring-pc.svg" alt="持っていくもの" width="214" height="32" loading="lazy" /></picture></h3>
+          <ul class="p-notes__items">
+            <li class="p-notes__item p-notes__item--ticket">
+              <span class="p-notes__item-plate"></span>
+              <span class="p-notes__item-card"></span>
+              <img class="p-notes__item-icon p-notes__item-icon--ticket" src="./image/notes-icon-ticket.png" alt="" loading="lazy" />
+              <span class="p-notes__item-label p-notes__item-label--ticket"><picture><source media="(max-width: 767px)" srcset="./image/notes-item-ticket-sp.svg" width="94" height="16" /><img class="p-notes__item-label-image" src="./image/notes-item-ticket-pc.svg" alt="入場チケット" width="137" height="23" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-notes__item p-notes__item--id">
+              <span class="p-notes__item-plate"></span>
+              <span class="p-notes__item-card"></span>
+              <img class="p-notes__item-icon p-notes__item-icon--id" src="./image/notes-icon-id.png" alt="" loading="lazy" />
+              <span class="p-notes__item-label p-notes__item-label--id"><picture><source media="(max-width: 767px)" srcset="./image/notes-item-id-sp.svg" width="79" height="16" /><img class="p-notes__item-label-image" src="./image/notes-item-id-pc.svg" alt="身分証明書" width="115" height="24" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-notes__item p-notes__item--bottle">
+              <span class="p-notes__item-plate"></span>
+              <span class="p-notes__item-card"></span>
+              <img class="p-notes__item-icon p-notes__item-icon--bottle" src="./image/notes-icon-bottle.png" alt="" loading="lazy" />
+              <span class="p-notes__item-label p-notes__item-label--bottle"><picture><source media="(max-width: 767px)" srcset="./image/notes-item-bottle-sp.svg" width="63" height="16" /><img class="p-notes__item-label-image" src="./image/notes-item-bottle-pc.svg" alt="飲みもの" width="92" height="24" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-notes__item p-notes__item--towel">
+              <span class="p-notes__item-plate"></span>
+              <span class="p-notes__item-card"></span>
+              <img class="p-notes__item-icon p-notes__item-icon--towel" src="./image/notes-icon-towel.png" alt="" loading="lazy" />
+              <span class="p-notes__item-label p-notes__item-label--towel"><picture><source media="(max-width: 767px)" srcset="./image/notes-item-towel-sp.svg" width="46" height="15" /><img class="p-notes__item-label-image" src="./image/notes-item-towel-pc.svg" alt="タオル" width="67" height="22" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-notes__item p-notes__item--rain">
+              <span class="p-notes__item-plate"></span>
+              <span class="p-notes__item-card"></span>
+              <img class="p-notes__item-icon p-notes__item-icon--rain" src="./image/notes-icon-rain.png" alt="" loading="lazy" />
+              <span class="p-notes__item-label p-notes__item-label--rain"><picture><source media="(max-width: 767px)" srcset="./image/notes-item-rain-sp.svg" width="30" height="15" /><img class="p-notes__item-label-image" src="./image/notes-item-rain-pc.svg" alt="雨具" width="45" height="23" loading="lazy" /></picture></span>
+            </li>
+            <li class="p-notes__item p-notes__item--power">
+              <span class="p-notes__item-plate"></span>
+              <span class="p-notes__item-card"></span>
+              <img class="p-notes__item-icon p-notes__item-icon--power" src="./image/notes-icon-power.png" alt="" loading="lazy" />
+              <span class="p-notes__item-label p-notes__item-label--power"><picture><source media="(max-width: 767px)" srcset="./image/notes-item-power-sp.svg" width="94" height="16" /><img class="p-notes__item-label-image" src="./image/notes-item-power-pc.svg" alt="モバイル電源" width="138" height="23" loading="lazy" /></picture></span>
+            </li>
+          </ul>
+          <h3 class="p-notes__heading p-notes__heading--rules"><picture><source media="(max-width: 767px)" srcset="./image/notes-label-rules-sp.svg" width="71" height="23" /><img class="p-notes__heading-image" src="./image/notes-label-rules-pc.svg" alt="お願い" width="91" height="30" loading="lazy" /></picture></h3>
+          <ul class="p-notes__rules p-notes__rules--left">
+            <li class="p-notes__rule"><span class="p-notes__rule-chip p-notes__rule-chip--signal"></span><p class="p-notes__rule-text">会場内ではスタッフの案内に従ってください</p></li>
+            <li class="p-notes__rule"><span class="p-notes__rule-chip p-notes__rule-chip--ultra"></span><p class="p-notes__rule-text">ごみは分別して所定の場所へ</p></li>
+            <li class="p-notes__rule"><span class="p-notes__rule-chip p-notes__rule-chip--plum"></span><p class="p-notes__rule-text">貴重品は各自で管理してください</p></li>
+          </ul>
+          <ul class="p-notes__rules p-notes__rules--right">
+            <li class="p-notes__rule"><span class="p-notes__rule-chip p-notes__rule-chip--ultra"></span><p class="p-notes__rule-text">雨天決行・荒天時は公式情報を確認</p></li>
+            <li class="p-notes__rule"><span class="p-notes__rule-chip p-notes__rule-chip--plum"></span><p class="p-notes__rule-text">周囲に配慮しながらお楽しみください</p></li>
+            <li class="p-notes__rule"><span class="p-notes__rule-chip p-notes__rule-chip--signal"></span><p class="p-notes__rule-text">撮影可能エリアの表示をご確認ください</p></li>
+          </ul>
+          <span class="p-notes__stat-rule p-notes__stat-rule--items-rule-top p-notes__stat-rule--bone"></span>
+          <span class="p-notes__stat-rule p-notes__stat-rule--items-rule-bottom p-notes__stat-rule--bone"></span>
+          <span class="p-notes__stat-rule p-notes__stat-rule--rules-rule-top"></span>
+          <span class="p-notes__stat-rule p-notes__stat-rule--rules-rule-bottom"></span>
+          <span class="p-notes__stat p-notes__stat--items-num"><picture><source media="(max-width: 767px)" srcset="./image/notes-stat-items-num-sp.svg" width="16" height="32" /><img class="p-notes__stat-image" src="./image/notes-stat-items-num-pc.svg" alt="6" width="25" height="51" loading="lazy" /></picture></span>
+          <span class="p-notes__stat p-notes__stat--items-word"><picture><source media="(max-width: 767px)" srcset="./image/notes-stat-items-word-sp.svg" width="51" height="18" /><img class="p-notes__stat-image" src="./image/notes-stat-items-word-pc.svg" alt="ITEMS" width="83" height="29" loading="lazy" /></picture></span>
+          <span class="p-notes__stat p-notes__stat--rules-num"><picture><source media="(max-width: 767px)" srcset="./image/notes-stat-rules-num-sp.svg" width="16" height="32" /><img class="p-notes__stat-image" src="./image/notes-stat-rules-num-pc.svg" alt="6" width="25" height="51" loading="lazy" /></picture></span>
+          <span class="p-notes__stat p-notes__stat--rules-word"><picture><source media="(max-width: 767px)" srcset="./image/notes-stat-rules-word-sp.svg" width="50" height="19" /><img class="p-notes__stat-image" src="./image/notes-stat-rules-word-pc.svg" alt="RULES" width="81" height="30" loading="lazy" /></picture></span>
+          <span class="p-notes__faq-band"></span>
+          <a class="p-notes__link" href="#"><picture><source media="(max-width: 767px)" srcset="./image/notes-link-sp.svg" width="142" height="27" /><img class="p-notes__link-image" src="./image/notes-link-pc.svg" alt="よくある質問" width="189" height="36" loading="lazy" /></picture><span class="p-notes__link-arrow"><picture><source media="(max-width: 767px)" srcset="./image/notes-arrow-sp.svg" width="25" height="16" /><img class="p-notes__link-image" src="./image/notes-arrow-pc.svg" alt="" width="33" height="22" loading="lazy" /></picture></span></a>
+        </div>
+      </section>
+
+      <!-- 11 CTA（PC 2:26 / SP 338:13） -->
+      <section class="p-cta" id="cta">
+        <div class="p-cta__inner">
+          <p class="p-cta__decor--1"><img class="p-cta__decor-image" src="./image/cta-decor-1.png" alt="" width="340" height="487" loading="lazy" /></p>
+          <p class="p-cta__decor--2"><img class="p-cta__decor-image" src="./image/cta-decor-2.png" alt="" width="388" height="427" loading="lazy" /></p>
+          <picture class="c-reg-mark p-cta__reg-mark--tl"><source media="(max-width: 767px)" srcset="./image/cta-reg-mark-sp.svg" width="33" height="34" /><img class="p-cta__reg-mark-image" src="./image/cta-reg-mark-pc.svg" alt="" width="50" height="52" loading="lazy" /></picture>
+          <picture class="c-reg-mark p-cta__reg-mark--tr"><source media="(max-width: 767px)" srcset="./image/cta-reg-mark-sp.svg" width="33" height="34" /><img class="p-cta__reg-mark-image" src="./image/cta-reg-mark-pc.svg" alt="" width="50" height="52" loading="lazy" /></picture>
+          <picture class="c-reg-mark p-cta__reg-mark--bl"><source media="(max-width: 767px)" srcset="./image/cta-reg-mark-sp.svg" width="33" height="34" /><img class="p-cta__reg-mark-image" src="./image/cta-reg-mark-pc.svg" alt="" width="50" height="52" loading="lazy" /></picture>
+          <picture class="c-reg-mark p-cta__reg-mark--br"><source media="(max-width: 767px)" srcset="./image/cta-reg-mark-sp.svg" width="33" height="34" /><img class="p-cta__reg-mark-image" src="./image/cta-reg-mark-pc.svg" alt="" width="50" height="52" loading="lazy" /></picture>
+          <h2 class="p-cta__title"><picture><source media="(max-width: 767px)" srcset="./image/cta-title-sp.svg" width="343" height="174" /><img class="p-cta__title-image" src="./image/cta-title-pc.svg" alt="音は、街に残りつづける。" width="1294" height="224" loading="lazy" /></picture></h2>
+          <p class="p-cta__lead"><img class="p-cta__lead-image" src="./image/cta-lead-pc.svg" alt="二日間の余韻を、次の景色へ。最後の一音まで、この街で受け取ってください。" width="711" height="101" loading="lazy" /><span class="p-cta__lead-text">二日間の余韻を、次の景色へ。<br />最後の一音まで、この街で<br />受け取ってください。</span></p>
+          <a class="p-cta__btn" href="#"><span class="p-cta__btn-plate"></span><picture><source media="(max-width: 767px)" srcset="./image/cta-btn-sp.svg" width="333" height="68" /><img class="p-cta__btn-image" src="./image/cta-btn-pc.svg" alt="チケットを買う" width="532" height="138" loading="lazy" /></picture></a>
+          <footer class="l-footer">
+            <span class="l-footer__rule-top"></span>
+            <span class="l-footer__rule-bottom"></span>
+            <p class="l-footer__logo"><picture><source media="(max-width: 767px)" srcset="./image/cta-logo-sp.svg" width="187" height="55" /><img class="l-footer__image" src="./image/cta-logo-pc.svg" alt="OVERPRINT" width="301" height="88" loading="lazy" /></picture></p>
+            <nav class="l-footer__nav" aria-label="フッターナビゲーション">
+              <img class="l-footer__nav-image" src="./image/cta-nav-pc.svg" alt="" width="696" height="55" loading="lazy" />
+              <ul class="l-footer__nav-list">
+                <li class="l-footer__nav-item l-footer__nav-item--about"><a class="l-footer__nav-link" href="#about"><img class="l-footer__nav-link-image" src="./image/cta-link-about-sp.svg" alt="ABOUT" width="74" height="29" loading="lazy" /></a></li>
+                <li class="l-footer__nav-item l-footer__nav-item--lineup"><a class="l-footer__nav-link" href="#lineup"><img class="l-footer__nav-link-image" src="./image/cta-link-lineup-sp.svg" alt="LINEUP" width="76" height="29" loading="lazy" /></a></li>
+                <li class="l-footer__nav-item l-footer__nav-item--access"><a class="l-footer__nav-link" href="#access"><img class="l-footer__nav-link-image" src="./image/cta-link-access-sp.svg" alt="ACCESS" width="86" height="29" loading="lazy" /></a></li>
+                <li class="l-footer__nav-item l-footer__nav-item--tickets"><a class="l-footer__nav-link" href="#ticket"><img class="l-footer__nav-link-image" src="./image/cta-link-tickets-sp.svg" alt="TICKETS" width="89" height="29" loading="lazy" /></a></li>
+              </ul>
+            </nav>
+            <p class="l-footer__sns"><img class="l-footer__sns-image" src="./image/cta-sns-pc.svg" alt="" width="213" height="67" loading="lazy" /><a class="l-footer__sns-link l-footer__sns-link--1" href="#" aria-label="公式 SNS 1"></a><a class="l-footer__sns-link l-footer__sns-link--2" href="#" aria-label="公式 SNS 2"></a><a class="l-footer__sns-link l-footer__sns-link--3" href="#" aria-label="公式 SNS 3"></a></p>
+            <p class="l-footer__meta--date"><picture><source media="(max-width: 767px)" srcset="./image/cta-meta-date-sp.svg" width="204" height="19" /><img class="l-footer__image" src="./image/cta-meta-date-pc.svg" alt="2027.05.15 SAT — 05.16 SUN" width="284" height="27" loading="lazy" /></picture></p>
+            <p class="l-footer__meta--venue"><picture><source media="(max-width: 767px)" srcset="./image/cta-meta-venue-sp.svg" width="152" height="24" /><img class="l-footer__image" src="./image/cta-meta-venue-pc.svg" alt="臨海公園 特設会場" width="211" height="33" loading="lazy" /></picture></p>
+            <p class="l-footer__meta--copy"><picture><source media="(max-width: 767px)" srcset="./image/cta-meta-copy-sp.svg" width="146" height="19" /><img class="l-footer__image" src="./image/cta-meta-copy-pc.svg" alt="© 2027 OVERPRINT" width="203" height="27" loading="lazy" /></picture></p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>

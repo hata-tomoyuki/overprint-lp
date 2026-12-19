@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1009.56" height="174" viewBox="0 0 1009.56 174" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="band / signal">
+<path d="M4 47H61V4H245V47H943C982.2 65.9 951.6 87.1 999 129H940V170H4V47Z" fill="#FA2E02"/>
+<mask id="stroke0_0_141" maskUnits="userSpaceOnUse" x="0" y="0" width="1010" height="174" fill="black">
+<rect fill="white" width="1010" height="174"/>
+<path d="M4 47H61V4H245V47H943C982.2 65.9 951.6 87.1 999 129H940V170H4V47Z"/>
+</mask>
+<path d="M4 47H61V4H245V47H943C982.2 65.9 951.6 87.1 999 129H940V170H4V47Z" stroke-width="8" stroke="#14121F" mask="url(#stroke0_0_141)"/>
+</g>
+</svg>

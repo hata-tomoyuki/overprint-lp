@@ -1,0 +1,10 @@
+// メディアクエリなど、複数ファイルで使う @mixin。
+
+@use "variables" as *;
+
+// SP（〜767px）の上書き。各ブロックの末尾に書く。
+@mixin sp {
+  @media screen and (max-width: $breakpoint-sp) {
+    @content;
+  }
+}

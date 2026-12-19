@@ -1,0 +1,29 @@
+// エントリファイル。@use を並べるだけで、ここにはスタイルを書かない。
+// 並び順: foundation → layout → component → project（project はページの上から順）。
+// 出力先: overprint/css/style.css（.vscode/settings.json の Live Sass Compiler 設定）
+
+// foundation
+@use "foundation/base";
+
+// layout
+@use "layout/header";
+@use "layout/footer";
+
+// component
+@use "component/chip";
+@use "component/sep-bar";
+@use "component/slot";
+@use "component/reg-mark";
+
+// project
+@use "project/hero";
+@use "project/about";
+@use "project/lineup";
+@use "project/timetable";
+@use "project/stages";
+@use "project/map";
+@use "project/market";
+@use "project/ticket";
+@use "project/access";
+@use "project/notes";
+@use "project/cta";

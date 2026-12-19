@@ -1,0 +1,1207 @@
+// 04 TIMETABLE。Figma: PC 2:19 / SP 338:6
+// 組み方は 01 HERO と同じ（フレーム .p-timetable__inner = PC 1440×960 / SP 375×2146 に、すべて calc(N * var(--u)) で絶対配置）。
+// PC は「時間（横）× ステージ（縦 3 段）」の表、SP は「ステージごとの縦の時間軸」。同じ要素の位置を SP で切り替えている:
+//   行（.p-timetable__row）は PC では 1377×166 の箱。SP では display: contents にして、中の枠をフレームに対して直接置く。
+// 5/15 SAT と 5/16 SUN は同じ位置のクラスを使う（枠の位置は時刻で決まるので同じ。SUN は名前だけ違う）。
+// 枠線の位置はカンプで実測した（要素ごとに違う）: 行・枠・セル・時刻の見出し・OPEN の枠・SP のステージの帯は枠の内側（inset の box-shadow）、
+// 日付のタブ・PC の紫の板・表の下板は枠の外側（外への box-shadow）。border は使わない（ピクセルに丸められて中身が最大 1px ずれる）。
+// 行の枠線は子要素より前面に描かれる（カンプで実測: 左端の濃い線が色つきの列に隠れていない）ので、::after で重ねる。
+
+@use "../global" as *;
+
+.p-timetable {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-bone;
+}
+
+.p-timetable__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(2146 * var(--u));
+  }
+}
+
+// 見出し帯。PC は紫の板（右）+ 帯の SVG、SP は紫の板 + 赤い帯（どちらも CSS）
+.p-timetable__band-plum {
+  position: absolute;
+  top: calc(159 * var(--u));
+  left: calc(929 * var(--u));
+  box-sizing: border-box;
+  width: calc(511 * var(--u));
+  height: calc(38 * var(--u));
+  background-color: $color-ground-plum;
+  box-shadow: 0 0 0 calc(4 * var(--u)) $color-line-ink;
+
+  @include sp {
+    top: calc(12 * var(--u));
+    left: 0;
+    width: calc(375 * var(--u));
+    height: calc(150 * var(--u));
+    box-shadow: none;
+  }
+}
+
+// PC は帯の SVG（枠より外へ 4〜10px はみ出す）の置き場で、箱は作らない。SP は赤い帯そのもの
+.p-timetable__band {
+  display: contents;
+
+  @include sp {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    box-sizing: border-box;
+    width: calc(375 * var(--u));
+    height: calc(150 * var(--u));
+    background-color: $color-ground-signal;
+    box-shadow: inset 0 0 0 calc(3 * var(--u)) $color-line-ink;
+  }
+}
+
+.p-timetable__band-image {
+  position: absolute;
+  top: calc(26 * var(--u));
+  left: calc(-15.98 * var(--u));
+  width: calc(1009.56 * var(--u));
+  max-width: none;
+  height: auto;
+
+  @include sp {
+    display: none;
+  }
+}
+
+// 表の紫の下板（PC のみ）
+.p-timetable__plate {
+  position: absolute;
+  top: calc(295 * var(--u));
+  left: calc(25 * var(--u));
+  box-sizing: border-box;
+  width: calc(1375 * var(--u));
+  height: calc(483 * var(--u));
+  background-color: $color-ground-plum;
+  box-shadow: 0 0 0 calc(4 * var(--u)) $color-line-ink;
+
+  @include sp {
+    display: none;
+  }
+}
+
+// タグと見出し（アウトライン化された SVG。SP の見出しは 2 行を 1 枚にまとめた）
+.p-timetable__tag {
+  position: absolute;
+  top: calc(41 * var(--u));
+  left: calc(70 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(22 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(110 * var(--u));
+  }
+}
+
+.p-timetable__tag-image {
+  width: 100%;
+  height: auto;
+}
+
+.p-timetable__title {
+  position: absolute;
+  top: calc(100 * var(--u));
+  left: calc(61 * var(--u));
+  width: calc(851 * var(--u));
+
+  @include sp {
+    top: calc(56 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+  }
+}
+
+.p-timetable__title-image {
+  width: 100%;
+  height: auto;
+}
+
+// 日付のタブ。選んでいる日は赤（signal）、もう一方は生成り（bone）
+.p-timetable__tab {
+  position: absolute;
+  top: calc(67 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(188 * var(--u));
+  height: calc(70 * var(--u));
+  gap: calc(9 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background-color: $color-ground-bone;
+  box-shadow: 0 0 0 calc(4 * var(--u)) $color-line-ink;
+  color: $color-text-ink;
+  line-height: 1.12;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &.is-active {
+    background-color: $color-ground-signal;
+  }
+
+  @include sp {
+    top: calc(176 * var(--u));
+    width: calc(150.4 * var(--u));
+    height: calc(56 * var(--u));
+    gap: calc(7.2 * var(--u));
+    border-radius: calc(4.8 * var(--u));
+    box-shadow: 0 0 0 calc(3.2 * var(--u)) $color-line-ink;
+  }
+}
+
+.p-timetable__tab--sat {
+  left: calc(1002 * var(--u));
+
+  @include sp {
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-timetable__tab--sun {
+  left: calc(1214 * var(--u));
+
+  @include sp {
+    left: calc(186.4 * var(--u));
+  }
+}
+
+.p-timetable__tab-date {
+  @include text-display-date-en;
+}
+
+.p-timetable__tab-day {
+  @include text-label-weekday-en;
+}
+
+// 時刻の見出し（PC のみ）。135px の列が 9 本、列の境に縦線
+.p-timetable__hours {
+  position: absolute;
+  top: calc(228 * var(--u));
+  left: calc(196 * var(--u));
+  display: flex;
+  box-sizing: border-box;
+  width: calc(1215 * var(--u));
+  height: calc(44 * var(--u));
+  background-color: $color-ground-bone;
+  box-shadow: inset 0 0 0 calc(4 * var(--u)) $color-line-ink;
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-timetable__hour {
+  @include text-data-hour-en;
+  position: relative;
+  flex: 0 0 calc(135 * var(--u));
+  padding-top: calc(11 * var(--u));
+  color: $color-text-ink;
+  text-align: center;
+
+  // 列の境の縦線（Figma: 幅 4px、境の左右 2px ずつ）
+  &:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-2 * var(--u));
+    width: calc(4 * var(--u));
+    height: 100%;
+    background-color: $color-line-ink;
+  }
+}
+
+// 行（ステージごと）。PC は 1377×166 の箱、SP は display: contents
+.p-timetable__row {
+  position: absolute;
+  left: calc(34 * var(--u));
+  box-sizing: border-box;
+  width: calc(1377 * var(--u));
+  height: calc(166 * var(--u));
+  overflow: hidden;
+
+  // 行の枠線は子要素より前面（Figma）
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 calc(4 * var(--u)) $color-line-ink;
+    pointer-events: none;
+  }
+
+  @include sp {
+    display: contents;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.p-timetable__row--signal {
+  top: calc(272 * var(--u));
+  background-color: $color-ground-signal;
+}
+
+.p-timetable__row--ultra {
+  top: calc(438 * var(--u));
+  background-color: $color-ground-ultra;
+}
+
+.p-timetable__row--acid {
+  top: calc(604 * var(--u));
+  background-color: $color-ground-acid;
+}
+
+// ステージ名の列（PC）／ステージの帯（SP）。PC の地の色は行と同じなので指定しない
+.p-timetable__stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(162 * var(--u));
+  height: calc(166 * var(--u));
+  // ステージ名の下の文字（STAGE・OPEN）の色。ULTRA だけ生成り（Figma: text/bone）
+  color: $color-text-ink;
+
+  @include sp {
+    box-sizing: border-box;
+    width: calc(327 * var(--u));
+    height: calc(54 * var(--u));
+    box-shadow: inset 0 0 0 calc(3 * var(--u)) $color-line-ink;
+  }
+}
+
+.p-timetable__stage--signal {
+  @include sp {
+    top: calc(256 * var(--u));
+    left: calc(24 * var(--u));
+    background-color: $color-ground-signal;
+  }
+}
+
+.p-timetable__stage--ultra {
+  color: $color-text-bone;
+
+  @include sp {
+    top: calc(813 * var(--u));
+    left: calc(24 * var(--u));
+    background-color: $color-ground-ultra;
+  }
+}
+
+.p-timetable__stage--acid {
+  @include sp {
+    top: calc(1384 * var(--u));
+    left: calc(24 * var(--u));
+    background-color: $color-ground-acid;
+  }
+}
+
+.p-timetable__stage-image {
+  position: absolute;
+  top: calc(28 * var(--u));
+  max-width: none;
+  height: auto;
+
+  @include sp {
+    top: calc(12 * var(--u));
+    left: calc(14 * var(--u));
+  }
+}
+
+.p-timetable__stage-image--signal {
+  left: calc(19 * var(--u));
+  width: calc(124 * var(--u));
+
+  @include sp {
+    width: calc(75.918 * var(--u));
+  }
+}
+
+.p-timetable__stage-image--ultra {
+  left: calc(26 * var(--u));
+  width: calc(110 * var(--u));
+
+  @include sp {
+    width: calc(70.213 * var(--u));
+  }
+}
+
+.p-timetable__stage-image--acid {
+  left: calc(34.5 * var(--u));
+  width: calc(93 * var(--u));
+
+  @include sp {
+    width: calc(59.362 * var(--u));
+  }
+}
+
+// 「STAGE」の文字（PC のみ）と OPEN の枠・文字
+.p-timetable__stage-label {
+  @include text-label-stage-en;
+  position: absolute;
+  top: calc(90 * var(--u));
+  left: 0;
+  width: calc(162 * var(--u));
+  text-align: center;
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-timetable__open-box {
+  position: absolute;
+  top: calc(118 * var(--u));
+  left: calc(29 * var(--u));
+  box-sizing: border-box;
+  width: calc(105 * var(--u));
+  height: calc(28 * var(--u));
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) $color-line-ink;
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-timetable__open {
+  @include text-label-open-en;
+  position: absolute;
+  top: calc(123 * var(--u));
+  left: calc(29 * var(--u));
+  width: calc(105 * var(--u));
+  text-align: center;
+
+  @include sp {
+    top: calc(18 * var(--u));
+    left: calc(193 * var(--u));
+    width: calc(120 * var(--u));
+  }
+}
+
+// 時間軸（SP のみ）。1 時間 = 54px、線は 11:00 から 19:00 まで 9 本。ステージごとに置く
+.p-timetable__axis {
+  display: none;
+
+  @include sp {
+    position: absolute;
+    left: calc(24 * var(--u));
+    display: block;
+    width: calc(327 * var(--u));
+  }
+}
+
+.p-timetable__axis--signal {
+  @include sp {
+    top: calc(324 * var(--u));
+  }
+}
+
+.p-timetable__axis--ultra {
+  @include sp {
+    top: calc(881 * var(--u));
+  }
+}
+
+.p-timetable__axis--acid {
+  @include sp {
+    top: calc(1452 * var(--u));
+  }
+}
+
+.p-timetable__axis-item {
+  @include text-data-axis-en;
+  position: relative;
+  height: calc(54 * var(--u));
+  color: $color-text-ink;
+
+  &:last-child {
+    height: 0;
+  }
+
+  // 時間の線。Figma は line/ink の 25% の濃さ
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(40 * var(--u));
+    right: 0;
+    height: max(1px, calc(1 * var(--u)));
+    background-color: rgba(20, 18, 31, 0.25);
+  }
+}
+
+.p-timetable__axis-label {
+  position: absolute;
+  top: calc(-6 * var(--u));
+  left: 0;
+}
+
+// タブとパネルの入れ物は箱を作らない（中の要素をフレームに対して置く）。選んでいない日のパネルは hidden
+.p-timetable__tabs {
+  display: contents;
+}
+
+.p-timetable__panel {
+  display: contents;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// 出演枠（見た目は c-slot。位置と大きさだけここで決める。SP では行が display: contents なのでフレームに対して置く）
+.p-timetable__list {
+  display: contents;
+}
+
+.p-timetable__slot {
+  position: absolute;
+  height: calc(83 * var(--u));
+}
+
+.p-timetable__slot--signal-01 {
+  top: calc(0 * var(--u));
+  left: calc(162 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(324 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-02 {
+  top: calc(83 * var(--u));
+  left: calc(275 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(369 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-03 {
+  top: calc(0 * var(--u));
+  left: calc(297 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(378 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-04 {
+  top: calc(83 * var(--u));
+  left: calc(410 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(423 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-05 {
+  top: calc(0 * var(--u));
+  left: calc(432 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(432 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-06 {
+  top: calc(83 * var(--u));
+  left: calc(545 * var(--u));
+  width: calc(112 * var(--u));
+
+  @include sp {
+    top: calc(477 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-07 {
+  top: calc(0 * var(--u));
+  left: calc(567 * var(--u));
+  width: calc(180 * var(--u));
+
+  @include sp {
+    top: calc(486 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(60 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-08 {
+  top: calc(83 * var(--u));
+  left: calc(725 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(549 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-09 {
+  top: calc(0 * var(--u));
+  left: calc(747 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(558 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-10 {
+  top: calc(83 * var(--u));
+  left: calc(860 * var(--u));
+  width: calc(112 * var(--u));
+
+  @include sp {
+    top: calc(603 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-11 {
+  top: calc(0 * var(--u));
+  left: calc(882 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(612 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-12 {
+  top: calc(0 * var(--u));
+  left: calc(1017 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(666 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-13 {
+  top: calc(83 * var(--u));
+  left: calc(1130 * var(--u));
+  width: calc(112 * var(--u));
+
+  @include sp {
+    top: calc(711 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(42 * var(--u));
+  }
+}
+
+.p-timetable__slot--signal-14 {
+  top: calc(0 * var(--u));
+  left: calc(1152 * var(--u));
+  width: calc(158 * var(--u));
+
+  @include sp {
+    top: calc(720 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(60 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-01 {
+  top: calc(0 * var(--u));
+  left: calc(162 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(881 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-02 {
+  top: calc(83 * var(--u));
+  left: calc(263 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(922 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-03 {
+  top: calc(0 * var(--u));
+  left: calc(297 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(935 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-04 {
+  top: calc(83 * var(--u));
+  left: calc(398 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(976 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-05 {
+  top: calc(0 * var(--u));
+  left: calc(432 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(989 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-06 {
+  top: calc(83 * var(--u));
+  left: calc(533 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1030 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-07 {
+  top: calc(0 * var(--u));
+  left: calc(567 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1043 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-08 {
+  top: calc(83 * var(--u));
+  left: calc(668 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1084 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-09 {
+  top: calc(0 * var(--u));
+  left: calc(702 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1097 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-10 {
+  top: calc(83 * var(--u));
+  left: calc(803 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1138 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-11 {
+  top: calc(0 * var(--u));
+  left: calc(837 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1151 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-12 {
+  top: calc(83 * var(--u));
+  left: calc(938 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1192 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-13 {
+  top: calc(0 * var(--u));
+  left: calc(972 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1205 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-14 {
+  top: calc(83 * var(--u));
+  left: calc(1073 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1246 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-15 {
+  top: calc(0 * var(--u));
+  left: calc(1107 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1259 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-16 {
+  top: calc(83 * var(--u));
+  left: calc(1208 * var(--u));
+  width: calc(102 * var(--u));
+
+  @include sp {
+    top: calc(1300 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--ultra-17 {
+  top: calc(0 * var(--u));
+  left: calc(1242 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1313 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(38 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-01 {
+  top: calc(0 * var(--u));
+  left: calc(162 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1452 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-02 {
+  top: calc(83 * var(--u));
+  left: calc(252 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1488 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-03 {
+  top: calc(0 * var(--u));
+  left: calc(297 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1506 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-04 {
+  top: calc(83 * var(--u));
+  left: calc(387 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1542 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-05 {
+  top: calc(0 * var(--u));
+  left: calc(432 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1560 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-06 {
+  top: calc(83 * var(--u));
+  left: calc(522 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1596 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-07 {
+  top: calc(0 * var(--u));
+  left: calc(567 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1614 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-08 {
+  top: calc(83 * var(--u));
+  left: calc(657 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1650 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-09 {
+  top: calc(0 * var(--u));
+  left: calc(702 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1668 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-10 {
+  top: calc(83 * var(--u));
+  left: calc(792 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1704 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-11 {
+  top: calc(0 * var(--u));
+  left: calc(837 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1722 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-12 {
+  top: calc(83 * var(--u));
+  left: calc(927 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1758 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-13 {
+  top: calc(0 * var(--u));
+  left: calc(972 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1776 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-14 {
+  top: calc(83 * var(--u));
+  left: calc(1062 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1812 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-15 {
+  top: calc(0 * var(--u));
+  left: calc(1107 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1830 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-16 {
+  top: calc(83 * var(--u));
+  left: calc(1197 * var(--u));
+  width: calc(90 * var(--u));
+
+  @include sp {
+    top: calc(1866 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+.p-timetable__slot--acid-17 {
+  top: calc(0 * var(--u));
+  left: calc(1242 * var(--u));
+  width: calc(135 * var(--u));
+
+  @include sp {
+    top: calc(1884 * var(--u));
+    left: calc(215 * var(--u));
+    width: calc(138 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+// Figma: 部品から切り離された枠。名前の y 15・種別 y 33・時刻 y 53（名前 11px の行の高さ 12.32px から逆算）
+.p-timetable__slot--acid-16 {
+  --slot-pad-top: 15;
+  --slot-meta-gap: 5.68;
+}
+
+// 空きのセル（PC のみ。枠線だけで、中は行の色）
+.p-timetable__cell {
+  position: absolute;
+  box-sizing: border-box;
+  height: calc(83 * var(--u));
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) $color-line-ink;
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-timetable__cell--signal-1 {
+  top: calc(0 * var(--u));
+  left: calc(1310 * var(--u));
+  width: calc(67 * var(--u));
+}
+
+.p-timetable__cell--signal-2 {
+  top: calc(83 * var(--u));
+  left: calc(162 * var(--u));
+  width: calc(113 * var(--u));
+}
+
+.p-timetable__cell--signal-3 {
+  top: calc(83 * var(--u));
+  left: calc(657 * var(--u));
+  width: calc(68 * var(--u));
+}
+
+.p-timetable__cell--signal-4 {
+  top: calc(83 * var(--u));
+  left: calc(972 * var(--u));
+  width: calc(158 * var(--u));
+}
+
+.p-timetable__cell--signal-5 {
+  top: calc(83 * var(--u));
+  left: calc(1242 * var(--u));
+  width: calc(135 * var(--u));
+}
+
+.p-timetable__cell--ultra-1 {
+  top: calc(83 * var(--u));
+  left: calc(162 * var(--u));
+  width: calc(101 * var(--u));
+}
+
+.p-timetable__cell--ultra-2 {
+  top: calc(83 * var(--u));
+  left: calc(1310 * var(--u));
+  width: calc(67 * var(--u));
+}
+
+.p-timetable__cell--acid-1 {
+  top: calc(83 * var(--u));
+  left: calc(162 * var(--u));
+  width: calc(90 * var(--u));
+}
+
+.p-timetable__cell--acid-2 {
+  top: calc(83 * var(--u));
+  left: calc(1287 * var(--u));
+  width: calc(90 * var(--u));
+}
+
+// 注記と下の道（装飾の PNG）
+.p-timetable__notes {
+  @include text-notes-timetable-jp;
+  position: absolute;
+  top: calc(884 * var(--u));
+  left: calc(131 * var(--u));
+  color: $color-text-ink;
+  white-space: nowrap;
+
+  @include sp {
+    @include text-notes-jp;
+    top: calc(1950 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+  }
+}
+
+.p-timetable__road {
+  position: absolute;
+  top: calc(784 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(176 * var(--u));
+
+  @include sp {
+    top: calc(2036 * var(--u));
+    height: calc(110 * var(--u));
+  }
+}
+
+.p-timetable__road-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -1,0 +1,228 @@
+// 05 STAGES。Figma: PC 2:20 / SP 338:7
+// 組み方は 01 HERO と同じ（フレーム .p-stages__inner = PC 1440×960 / SP 375×1969 に、calc(N * var(--u)) で絶対配置）。
+// パネル（3 枚）は、SP が PC の 0.773 倍の完全な相似形（Figma の数値で確認済み）なので、パネルの中の長さは PC の値のまま
+// 「パネルの単位 --pu」で書く（PC は --pu = --u、SP は --pu = --u × 0.773）。文字サイズは mixin が PC・SP それぞれの値を出す。
+// 見出し・名前・収容人数はアウトライン化された SVG（影板と本体を 1 枚にまとめた）。説明文などのライブテキストには黒い縁取りがある
+// （Figma のコード出力には出ない。カンプ画像で実測: PC は外側 2px = text-stroke 4px）。
+// 枠線（スウォッチの二重の輪）は Figma では枠の内側（カンプで実測）。
+
+@use "../global" as *;
+
+.p-stages {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-plum;
+}
+
+.p-stages__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(1969 * var(--u));
+  }
+}
+
+.p-stages__tag {
+  position: absolute;
+  top: calc(19 * var(--u));
+  left: calc(52 * var(--u));
+  width: calc(185 * var(--u));
+
+  @include sp {
+    top: calc(26 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(129.713 * var(--u));
+  }
+}
+
+.p-stages__tag-image {
+  width: 100%;
+  height: auto;
+}
+
+// 見出し（アウトライン化された SVG。SP は 2 行 × 影板と本体を 1 枚にまとめた）。SVG は枠より 3px（SP は 2px）外へ広い
+.p-stages__title {
+  position: absolute;
+  top: calc(92 * var(--u));
+  left: calc(79 * var(--u));
+  width: calc(1314 * var(--u));
+
+  @include sp {
+    top: calc(97.18 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(336 * var(--u));
+  }
+}
+
+.p-stages__title-image {
+  width: 100%;
+  height: auto;
+}
+
+.p-stages__list {
+  display: contents;
+}
+
+// パネル。中の長さは --pu（パネルの単位）で書く
+.p-stages__panel {
+  --pu: var(--u);
+  position: absolute;
+  top: calc(229 * var(--u));
+  width: calc(443 * var(--pu));
+  height: calc(706 * var(--pu));
+
+  @include sp {
+    --pu: calc(var(--u) * 0.77305);
+  }
+}
+
+.p-stages__panel--signal {
+  left: calc(40 * var(--u));
+
+  @include sp {
+    top: calc(256 * var(--u));
+    left: calc(22 * var(--u));
+  }
+}
+
+.p-stages__panel--ultra {
+  left: calc(500 * var(--u));
+
+  @include sp {
+    top: calc(826 * var(--u));
+    left: calc(22 * var(--u));
+  }
+}
+
+.p-stages__panel--acid {
+  left: calc(960 * var(--u));
+
+  @include sp {
+    top: calc(1396 * var(--u));
+    left: calc(22 * var(--u));
+  }
+}
+
+.p-stages__panel-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// ステージ名（アウトライン化された SVG）
+.p-stages__name {
+  position: absolute;
+  top: calc(24 * var(--pu));
+  left: calc(27 * var(--pu));
+}
+
+.p-stages__name-image {
+  width: 100%;
+  height: auto;
+}
+
+.p-stages__name--signal {
+  width: calc(341.585 * var(--pu));
+}
+
+.p-stages__name--ultra {
+  width: calc(297.976 * var(--pu));
+}
+
+.p-stages__name--acid {
+  width: calc(222.766 * var(--pu));
+}
+
+// スウォッチ。墨の輪（2px）→ 生成りの輪（2px）→ ステージの色（64px 角）。輪は枠の内側
+.p-stages__swatch {
+  position: absolute;
+  top: calc(140 * var(--pu));
+  left: calc(28 * var(--pu));
+  box-sizing: border-box;
+  width: calc(72 * var(--pu));
+  height: calc(72 * var(--pu));
+  box-shadow: inset 0 0 0 calc(2 * var(--pu)) $color-line-ink, inset 0 0 0 calc(4 * var(--pu)) $color-line-bone;
+}
+
+.p-stages__swatch--signal {
+  background-color: $color-ground-signal;
+}
+
+.p-stages__swatch--ultra {
+  background-color: $color-ground-ultra;
+}
+
+.p-stages__swatch--acid {
+  background-color: $color-ground-acid;
+}
+
+// ステージ名の和文と説明文（ライブテキスト）。文字の外側に黒い縁取り
+.p-stages__label {
+  @include text-display-stage-jp;
+  position: absolute;
+  top: calc(212 * var(--pu));
+  left: calc(30 * var(--pu));
+  color: $color-ground-bone;
+  white-space: nowrap;
+  -webkit-text-stroke: calc(4 * var(--pu)) $color-line-ink;
+  paint-order: stroke fill;
+}
+
+.p-stages__rule {
+  position: absolute;
+  left: calc(30 * var(--pu));
+  width: calc(214 * var(--pu));
+  height: calc(2 * var(--pu));
+  background-color: $color-line-bone;
+}
+
+.p-stages__rule--first {
+  top: calc(262 * var(--pu));
+}
+
+.p-stages__rule--second {
+  top: calc(391 * var(--pu));
+}
+
+.p-stages__text {
+  @include text-body-stage-jp;
+  position: absolute;
+  top: calc(275 * var(--pu));
+  left: calc(30 * var(--pu));
+  color: $color-ground-bone;
+  white-space: nowrap;
+  -webkit-text-stroke: calc(4 * var(--pu)) $color-line-ink;
+  paint-order: stroke fill;
+}
+
+// 収容人数（アウトライン化された SVG）
+.p-stages__capacity {
+  position: absolute;
+  top: calc(411 * var(--pu));
+  left: calc(26 * var(--pu));
+}
+
+.p-stages__capacity-image {
+  width: 100%;
+  height: auto;
+}
+
+.p-stages__capacity--signal {
+  width: calc(189.663 * var(--pu));
+}
+
+.p-stages__capacity--ultra {
+  width: calc(216.777 * var(--pu));
+}
+
+.p-stages__capacity--acid {
+  width: calc(189.663 * var(--pu));
+}

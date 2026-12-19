@@ -1,0 +1,124 @@
+// 04 TIMETABLE の出演枠（Figma: PC / Slot 434:17・SP / Slot 442:202）
+// 地色と文字色はステージで決まる（SIGNAL / ACID は墨、ULTRA は生成り）。
+// 幅・高さ・位置は表の側（p-timetable）で決める。Figma の説明では「幅 = 列幅、高さ = 演奏時間 × 0.9px/分」。
+// 枠線は枠（幅 × 高さ）の内側（カンプで実測: 隣り合う枠の線が 3px + 3px で並ぶ）。Figma のコード出力の子要素の位置（top-[9px] など）は
+// 枠線の内側から測った値なので、枠の左上からは「枠線の太さ + その値」になる（PC: name 12 / genre 35 / time 55、SP: name (8, 4) / meta (8, 19)）。
+// ただし文字の描画位置はカンプより 1px 上になるので、実測に合わせて足している（下の padding-top）。
+
+@use "../global" as *;
+
+.c-slot {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  // Figma: name の y = 枠線 3px + top 9px = 12px。カンプ画像で文字を測ると 1px 下（name・genre・time とも同じだけ）なので 13px にしている
+  // 文字の位置がこの値と違う枠（Figma で部品から切り離された枠）は、表の側で --slot-pad-top などを上書きする（単位なし。--u を掛ける）
+  padding-top: calc(var(--slot-pad-top, 13) * var(--u));
+  // 枠線は border ではなく inset の box-shadow（border は端末のピクセルに丸められて、幅によって中身の位置が最大 1px ずれる）
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) $color-line-ink;
+  text-align: center;
+
+  @include sp {
+    padding-top: calc(4 * var(--u)); // Figma: name の y = 枠線 2px + top 2px
+    padding-left: calc(8 * var(--u)); // Figma: name の x = 枠線 2px + left 6px
+    box-shadow: inset 0 0 0 calc(2 * var(--u)) $color-line-ink;
+    text-align: left;
+  }
+}
+
+.c-slot--signal {
+  background-color: $color-ground-signal;
+  color: $color-text-ink;
+}
+
+.c-slot--ultra {
+  background-color: $color-ground-ultra;
+  color: $color-text-bone;
+}
+
+.c-slot--acid {
+  background-color: $color-ground-acid;
+  color: $color-text-ink;
+}
+
+// 出演者名（和文）。英字名は --en。長くて小さくする名前は PC・SP とも小さい --small / --en-small、SP だけ小さい --sp-small
+.c-slot__name {
+  @include text-data-act-jp;
+
+  @include sp {
+    white-space: nowrap;
+  }
+}
+
+.c-slot__name--en {
+  @include text-data-act-en;
+
+  // SP の Figma は英字名も Noto Sans JP
+  @include sp {
+    @include text-data-act-jp;
+  }
+}
+
+.c-slot__name--small {
+  @include text-data-act-jp-s;
+}
+
+.c-slot__name--en-small {
+  @include text-data-act-en-s;
+
+  @include sp {
+    @include text-data-act-jp-s;
+  }
+}
+
+// SP だけ小さい名前（PC は --en などの通常サイズのまま）。--en の後に書いて、SP の指定を上書きする
+.c-slot__name--sp-small {
+  @include sp {
+    @include text-data-act-jp-s;
+  }
+}
+
+// 種別と時刻。PC は2行、SP は「LIVE  11:00-11:50」の1行
+// SP は名前の行の高さが Figma と CSS で合わないので、Figma の位置（名前が 12px の枠は y 19px、10.5px の枠は 18px）に置く
+.c-slot__meta {
+  margin-top: calc(var(--slot-meta-gap, 6.2) * var(--u)); // Figma: genre の top 32px − (name の top 9px + 行の高さ 16.8px)
+
+  @include sp {
+    @include text-data-genre-en;
+    position: absolute;
+    top: calc(19 * var(--u)); // Figma: 枠線 2px + top 17px
+    left: calc(8 * var(--u)); // Figma: 枠線 2px + left 6px
+    margin-top: 0;
+    white-space: nowrap;
+  }
+}
+
+// SP で名前が小さい（10.5px）枠の種別と時刻は 1px 上
+.c-slot__meta--sp-small {
+  @include sp {
+    top: calc(18 * var(--u)); // Figma: 枠線 2px + top 16px
+  }
+}
+
+.c-slot__genre {
+  @include text-data-genre-en;
+  display: block;
+
+  @include sp {
+    display: inline;
+    margin-right: 0.25em; // Figma の SP は種別と時刻の間が半角スペース2つ。HTML の空白1つに、もう1つ分を足す
+  }
+}
+
+.c-slot__time {
+  @include text-data-time-en;
+  display: block;
+  margin-top: calc(var(--slot-time-gap, 4.4) * var(--u)); // Figma: time の top 52px − (genre の top 32px + 行の高さ 15.6px)
+
+  // SP の Figma は種別と時刻が1つのテキスト（SP/Data/Genre EN）
+  @include sp {
+    @include text-data-genre-en;
+    display: inline;
+    margin-top: 0;
+  }
+}

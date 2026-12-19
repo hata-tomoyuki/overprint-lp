@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="61.6199" height="61.6199" viewBox="0 0 61.6199 61.6199" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="star">
+<use xlink:href="#stroke0_0_59" fill="#DEF920"/>
+<mask id="stroke1_0_59" maskUnits="userSpaceOnUse" x="-0.190067" y="-0.190067" width="62" height="62" fill="black">
+<rect fill="white" x="-0.190067" y="-0.190067" width="62" height="62"/>
+<use xlink:href="#stroke0_0_59"/>
+</mask>
+<path d="M30.8099 11.8099L33.8637 23.4374L44.245 17.3749L38.1825 27.7561L49.8099 30.8099L38.1825 33.8637L44.245 44.245L33.8637 38.1825L30.8099 49.8099L27.7561 38.1825L17.3749 44.245L23.4374 33.8637L11.8099 30.8099L23.4374 27.7561L17.3749 17.3749L27.7561 23.4374L30.8099 11.8099Z" stroke-width="6" stroke="#14121F" mask="url(#stroke1_0_59)"/>
+</g>
+<defs>
+<path id="stroke0_0_59" d="M30.8099 11.8099L33.8637 23.4374L44.245 17.3749L38.1825 27.7561L49.8099 30.8099L38.1825 33.8637L44.245 44.245L33.8637 38.1825L30.8099 49.8099L27.7561 38.1825L17.3749 44.245L23.4374 33.8637L11.8099 30.8099L23.4374 27.7561L17.3749 17.3749L27.7561 23.4374L30.8099 11.8099Z"/>
+</defs>
+</svg>

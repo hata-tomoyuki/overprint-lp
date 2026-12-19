@@ -1,0 +1,333 @@
+// 06 MAP。Figma: PC 2:21 / SP 338:8
+// 組み方は 01 HERO と同じ（フレーム .p-map__inner = PC 1440×960 / SP 375×804 に、calc(N * var(--u)) で絶対配置）。
+// 見出し・タグ・凡例の文言はアウトライン化された SVG。ピンの丸も SVG で、中の数字だけライブテキスト（縁取りは無い。カンプで確認済み）。
+// リードにも縁取りは無い。マップ画像は 1 枚（PC・SP 共通）。
+
+@use "../global" as *;
+
+.p-map {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-bone;
+}
+
+.p-map__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(804 * var(--u));
+  }
+}
+
+.p-map__tag {
+  position: absolute;
+  top: calc(31 * var(--u));
+  left: calc(36 * var(--u));
+  width: calc(117 * var(--u));
+
+  @include sp {
+    top: calc(28 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(100 * var(--u));
+  }
+}
+
+.p-map__tag-image,
+.p-map__title-image,
+.p-map__legend-image {
+  width: 100%;
+  height: auto;
+}
+
+// 見出し（SVG は枠より広い。置く位置は SVG の原点）
+.p-map__title {
+  position: absolute;
+  top: calc(68 * var(--u));
+  left: calc(39 * var(--u));
+  width: calc(945 * var(--u));
+
+  @include sp {
+    top: calc(63.09 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327.325 * var(--u));
+  }
+}
+
+.p-map__lead {
+  @include text-lead-map-jp;
+  position: absolute;
+  top: calc(160 * var(--u));
+  left: calc(43 * var(--u));
+  color: $color-text-ink;
+  white-space: nowrap;
+
+  @include sp {
+    @include text-lead-jp;
+    top: calc(216.82 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    white-space: normal;
+  }
+}
+
+// カンプの改行位置（PC のみ）
+.p-map__lead-br {
+  @include sp {
+    display: none;
+  }
+}
+
+.p-map__image {
+  position: absolute;
+  top: calc(236 * var(--u));
+  left: calc(35 * var(--u));
+  width: calc(1110 * var(--u));
+  height: calc(664 * var(--u));
+  object-fit: cover;
+
+  @include sp {
+    top: calc(314 * var(--u));
+    left: 0;
+    width: 100%;
+    height: calc(224 * var(--u));
+  }
+}
+
+// 凡例との仕切り（PC のみ）
+.p-map__divider {
+  position: absolute;
+  top: calc(186 * var(--u));
+  left: calc(1166 * var(--u));
+  width: calc(3 * var(--u));
+  height: calc(712 * var(--u));
+  background-color: $color-line-ink;
+
+  @include sp {
+    display: none;
+  }
+}
+
+.p-map__legend {
+  display: contents;
+}
+
+// 凡例 1 件 = ピン + 文言。位置は件ごと
+.p-map__item {
+  position: absolute;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+
+  @include sp {
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
+  }
+}
+
+.p-map__pin {
+  @include text-numeral-map-en;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: $color-text-bone;
+  font-variation-settings: "wdth" 100;
+}
+
+.p-map__pin--acid {
+  color: $color-text-ink;
+}
+
+// ピンの SVG は 48px の枠より 4px（SP は 2.667px）外へ広い（inset -8.33%）
+.p-map__pin-image {
+  position: absolute;
+  inset: -8.33%;
+  width: 116.66%;
+  height: 116.66%;
+  max-width: none;
+}
+
+.p-map__pin-number {
+  position: relative;
+}
+
+.p-map__legend-label {
+  position: absolute;
+  top: calc(14 * var(--u));
+  left: calc(65 * var(--u));
+
+  @include sp {
+    top: calc(9 * var(--u));
+    left: calc(40 * var(--u));
+  }
+}
+
+.p-map__item--01 {
+  top: calc(221 * var(--u));
+  left: calc(1193 * var(--u));
+
+  @include sp {
+    top: calc(563.82 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-map__item--02 {
+  top: calc(295 * var(--u));
+  left: calc(1193 * var(--u));
+
+  @include sp {
+    top: calc(563.82 * var(--u));
+    left: calc(188 * var(--u));
+  }
+}
+
+.p-map__item--03 {
+  top: calc(369 * var(--u));
+  left: calc(1193 * var(--u));
+
+  @include sp {
+    top: calc(607.82 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-map__item--04 {
+  top: calc(443 * var(--u));
+  left: calc(1193 * var(--u));
+
+  @include sp {
+    top: calc(607.82 * var(--u));
+    left: calc(188 * var(--u));
+  }
+}
+
+.p-map__item--05 {
+  top: calc(517 * var(--u));
+  left: calc(1193 * var(--u));
+
+  @include sp {
+    top: calc(651.82 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-map__item--06 {
+  top: calc(591 * var(--u));
+  left: calc(1193 * var(--u));
+
+  @include sp {
+    top: calc(651.82 * var(--u));
+    left: calc(188 * var(--u));
+  }
+}
+
+.p-map__item--07 {
+  top: calc(665 * var(--u));
+  left: calc(1193 * var(--u));
+
+  @include sp {
+    top: calc(695.82 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-map__item--08 {
+  top: calc(739 * var(--u));
+  left: calc(1193 * var(--u));
+
+  @include sp {
+    top: calc(695.82 * var(--u));
+    left: calc(188 * var(--u));
+  }
+}
+
+.p-map__item--09 {
+  top: calc(813 * var(--u));
+  left: calc(1193 * var(--u));
+
+  @include sp {
+    top: calc(739.82 * var(--u));
+    left: calc(24 * var(--u));
+  }
+}
+
+.p-map__legend-label--signal {
+  width: calc(130 * var(--u));
+
+  @include sp {
+    width: calc(106.6 * var(--u));
+  }
+}
+
+.p-map__legend-label--ultra {
+  width: calc(121 * var(--u));
+
+  @include sp {
+    width: calc(99.22 * var(--u));
+  }
+}
+
+.p-map__legend-label--acid {
+  width: calc(106 * var(--u));
+
+  @include sp {
+    width: calc(86.92 * var(--u));
+  }
+}
+
+.p-map__legend-label--food {
+  width: calc(102 * var(--u));
+
+  @include sp {
+    width: calc(83.64 * var(--u));
+  }
+}
+
+.p-map__legend-label--market {
+  width: calc(79 * var(--u));
+
+  @include sp {
+    width: calc(64.78 * var(--u));
+  }
+}
+
+.p-map__legend-label--entrance {
+  width: calc(98 * var(--u));
+
+  @include sp {
+    width: calc(80.36 * var(--u));
+  }
+}
+
+.p-map__legend-label--rest {
+  width: calc(99 * var(--u));
+
+  @include sp {
+    width: calc(81.18 * var(--u));
+  }
+}
+
+.p-map__legend-label--toilets {
+  width: calc(76 * var(--u));
+
+  @include sp {
+    width: calc(62.32 * var(--u));
+  }
+}
+
+.p-map__legend-label--deck {
+  width: calc(131 * var(--u));
+
+  @include sp {
+    width: calc(107.42 * var(--u));
+  }
+}

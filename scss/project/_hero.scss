@@ -1,0 +1,250 @@
+// 01 HERO（ファーストビュー）。Figma: PC 2:16 / SP 338:3
+// 文字のほとんどは Figma でアウトライン化されているので SVG 画像で置く。ライブテキストは本文（lead）だけ。
+// フレーム（.p-hero__inner。PC は 1440×960、SP は 375×1100）に、背景も前面も絶対配置する。
+// 長さはすべて calc(N * var(--u))（N は Figma の px のまま。--u は foundation/_base.scss の倍率の単位）なので、
+// 画面幅に合わせて背景と前面が同じ倍率で動き、どの幅でもずれない。
+
+@use "../global" as *;
+
+.p-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-ground-ultra;
+}
+
+.p-hero__background {
+  position: absolute;
+  inset: 0;
+}
+
+.p-hero__background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  // 下の観客のシルエットを切らないように下揃え
+  object-position: center bottom;
+}
+
+.p-hero__inner {
+  position: relative;
+  width: calc(1440 * var(--u));
+  height: calc(960 * var(--u));
+  margin-right: auto;
+  margin-left: auto;
+
+  @include sp {
+    width: calc(375 * var(--u));
+    height: calc(1100 * var(--u));
+  }
+}
+
+// 見出し。Figma は本体・acid 版・signal 版（SP は行ごとに ultra 版・acid 版）の重ねで、1 枚の SVG にまとめてある
+// SVG は線の太さの分だけ Figma の枠より外に広い（PC は 3px・SP は 2px）ので、その分ずらして置く
+.p-hero__title {
+  position: absolute;
+  top: calc(127 * var(--u));
+  left: calc(56 * var(--u));
+  width: calc(1316 * var(--u));
+
+  @include sp {
+    top: calc(116 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(343 * var(--u));
+  }
+}
+
+.p-hero__title-image {
+  width: 100%;
+  height: auto;
+}
+
+.p-hero__tagline {
+  position: absolute;
+  top: calc(339 * var(--u));
+  left: calc(63 * var(--u));
+  width: calc(660 * var(--u));
+
+  @include sp {
+    top: calc(260 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(331 * var(--u));
+  }
+}
+
+.p-hero__tagline-image {
+  width: 100%;
+  height: auto;
+}
+
+// Figma「rule / meta」（PC のみ）
+.p-hero__rule {
+  position: absolute;
+  top: calc(393 * var(--u));
+  left: calc(65 * var(--u));
+  width: calc(620 * var(--u));
+  height: calc(2 * var(--u));
+  background-color: $color-line-bone;
+
+  @include sp {
+    display: none;
+  }
+}
+
+// 開催日と会場。li は位置を持たず、中の画像をそれぞれ .p-hero__inner に対して置く
+.p-hero__date-icon {
+  position: absolute;
+  top: calc(415 * var(--u));
+  left: calc(70 * var(--u));
+  width: calc(34 * var(--u));
+  height: auto;
+
+  @include sp {
+    top: calc(344.39 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(34 * var(--u));
+  }
+}
+
+.p-hero__date-image {
+  position: absolute;
+  top: calc(419 * var(--u));
+  left: calc(130 * var(--u));
+  width: calc(326 * var(--u));
+  height: auto;
+
+  @include sp {
+    top: calc(342.39 * var(--u));
+    left: calc(66 * var(--u));
+    width: calc(285 * var(--u));
+  }
+}
+
+// 日付と会場の間の縦線（Figma「separator」。PC のみ）
+.p-hero__venue::before {
+  content: "";
+  position: absolute;
+  top: calc(414 * var(--u));
+  left: calc(480 * var(--u));
+  width: calc(3 * var(--u));
+  height: calc(44 * var(--u));
+  background-color: $color-line-bone;
+
+  @include sp {
+    display: none;
+  }
+}
+
+// SP のピンは Figma で PC と同じ形を 27×39 に縮めたものなので、画像は PC のものを使い回す
+.p-hero__venue-icon {
+  position: absolute;
+  top: calc(413 * var(--u));
+  left: calc(503 * var(--u));
+  width: calc(29 * var(--u));
+  height: auto;
+
+  @include sp {
+    top: calc(383.39 * var(--u));
+    left: calc(28 * var(--u));
+    width: calc(27 * var(--u));
+  }
+}
+
+.p-hero__venue-image {
+  position: absolute;
+  top: calc(419 * var(--u));
+  left: calc(540 * var(--u));
+  width: calc(120 * var(--u));
+  height: auto;
+
+  @include sp {
+    top: calc(386.39 * var(--u));
+    left: calc(66 * var(--u));
+    width: calc(190 * var(--u));
+  }
+}
+
+.p-hero__lead {
+  @include text-lead-hero-jp;
+  position: absolute;
+  top: calc(477 * var(--u));
+  left: calc(67 * var(--u));
+  // Figma のテキストの色は ground/bone に付いている
+  color: $color-ground-bone;
+  white-space: nowrap;
+  // 文字の外側の黒い縁取り。Figma のコード出力には出ないので、カンプ画像で実測した（外側に PC 約 2px・SP 約 1.5px）。
+  // text-stroke は線の中心が輪郭に乗るので、外側の幅の 2 倍を指定し、paint-order で線を字の下に回す
+  -webkit-text-stroke: calc(4 * var(--u)) $color-line-ink;
+  paint-order: stroke fill;
+
+  @include sp {
+    top: calc(439.39 * var(--u));
+    left: calc(24 * var(--u));
+    -webkit-text-stroke-width: calc(3 * var(--u));
+  }
+}
+
+// SP だけで入る改行（SP は 4 行、PC は 2 行）
+.p-hero__break-sp {
+  display: none;
+
+  @include sp {
+    display: inline;
+  }
+}
+
+// ボタン。文字ごと 1 枚の SVG。リンクの範囲は Figma の枠、画像は影の分だけ外へはみ出す
+.p-hero__button {
+  position: absolute;
+  display: block;
+}
+
+.p-hero__button--primary {
+  top: calc(580 * var(--u));
+  left: calc(67 * var(--u));
+  width: calc(232 * var(--u));
+  height: calc(63 * var(--u));
+
+  @include sp {
+    top: calc(573.39 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(56 * var(--u));
+  }
+}
+
+.p-hero__button--secondary {
+  top: calc(580 * var(--u));
+  left: calc(319 * var(--u));
+  width: calc(287 * var(--u));
+  height: calc(63 * var(--u));
+
+  @include sp {
+    top: calc(641.39 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(56 * var(--u));
+  }
+}
+
+.p-hero__button-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+// primary は SVG が枠より 2px ずつ外に広い（Figma: PC inset -3.17% -0.86% / SP inset -3.57% -0.61%）
+.p-hero__button-image--primary {
+  position: absolute;
+  top: -3.17%;
+  left: -0.86%;
+  width: 101.72%;
+  height: 106.34%;
+
+  @include sp {
+    top: -3.57%;
+    left: -0.61%;
+    width: 101.22%;
+    height: 107.14%;
+  }
+}

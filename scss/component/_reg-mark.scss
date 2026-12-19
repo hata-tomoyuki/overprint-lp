@@ -1,0 +1,14 @@
+// 11 CTA の四隅のトンボ（Figma: PC / Reg mark 439:181・SP / Reg mark 444:321）
+// 位置は置く側（p-cta）で決める。
+
+@use "../global" as *;
+
+.c-reg-mark {
+  width: calc(50 * var(--u));
+  height: calc(52 * var(--u));
+
+  @include sp {
+    width: calc(33 * var(--u));
+    height: calc(34.32 * var(--u));
+  }
+}

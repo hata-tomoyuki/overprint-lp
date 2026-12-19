@@ -1,0 +1,283 @@
+// フッター（Figma: 11 CTA の下部。PC は CTA の y=710 から、SP は y=514 から）
+// 11 CTA のフレームの中に絶対配置で重ねる（SP は背景の飾りが罫線をまたぐため）。長さは calc(N * var(--u))。子の座標はフッターの左上から。
+
+@use "../global" as *;
+
+.l-footer {
+  position: absolute;
+  top: calc(710 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(250 * var(--u));
+
+  @include sp {
+    top: calc(514 * var(--u));
+    height: calc(404 * var(--u));
+  }
+}
+
+.l-footer__rule-top,
+.l-footer__rule-bottom {
+  position: absolute;
+  background-color: $color-line-ink;
+}
+
+.l-footer__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.l-footer__rule-top {
+  top: calc(0 * var(--u));
+  left: calc(17 * var(--u));
+  width: calc(1406 * var(--u));
+  height: calc(3 * var(--u));
+
+  @include sp {
+    top: calc(0 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(3 * var(--u));
+  }
+}
+
+.l-footer__rule-bottom {
+  top: calc(145 * var(--u));
+  left: calc(17 * var(--u));
+  width: calc(1406 * var(--u));
+  height: calc(4 * var(--u));
+
+  @include sp {
+    top: calc(273 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(3 * var(--u));
+  }
+}
+
+.l-footer__logo {
+  position: absolute;
+  top: calc(35 * var(--u));
+  left: calc(59 * var(--u));
+  width: calc(301 * var(--u));
+  margin: 0;
+
+  @include sp {
+    top: calc(29 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(186.62 * var(--u));
+  }
+}
+
+.l-footer__nav {
+  position: absolute;
+  top: calc(50 * var(--u));
+  left: calc(432 * var(--u));
+  width: calc(696 * var(--u));
+  height: calc(55 * var(--u));
+
+  @include sp {
+    top: calc(80 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(327 * var(--u));
+    height: calc(104 * var(--u));
+  }
+}
+
+
+// PC のナビは 1 枚の画像（区切り線つき）。リンクはその上に透明な画像つきのリンクを重ねて作る
+.l-footer__nav-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+
+  @include sp {
+    display: none;
+  }
+}
+
+.l-footer__nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.l-footer__nav-item {
+  position: absolute;
+}
+
+.l-footer__nav-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.l-footer__nav-link-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+
+  @include sp {
+    top: calc(-1.44 * var(--u));
+    left: calc(-1.44 * var(--u));
+    width: calc(100% + calc(2.88 * var(--u)));
+    height: auto;
+    max-width: none;
+    opacity: 1;
+  }
+}
+
+.l-footer__nav-item--about {
+  top: calc(0 * var(--u));
+  left: calc(2 * var(--u));
+  width: calc(143 * var(--u));
+  height: calc(55 * var(--u));
+
+  @include sp {
+    top: calc(30 * var(--u));
+    left: calc(0 * var(--u));
+    width: calc(71.28 * var(--u));
+    height: calc(25.92 * var(--u));
+  }
+}
+
+.l-footer__nav-item--lineup {
+  top: calc(0 * var(--u));
+  left: calc(145 * var(--u));
+  width: calc(190 * var(--u));
+  height: calc(55 * var(--u));
+
+  @include sp {
+    top: calc(30 * var(--u));
+    left: calc(165 * var(--u));
+    width: calc(72.72 * var(--u));
+    height: calc(25.92 * var(--u));
+  }
+}
+
+.l-footer__nav-item--access {
+  top: calc(0 * var(--u));
+  left: calc(335 * var(--u));
+  width: calc(199 * var(--u));
+  height: calc(55 * var(--u));
+
+  @include sp {
+    top: calc(72 * var(--u));
+    left: calc(0 * var(--u));
+    width: calc(82.8 * var(--u));
+    height: calc(25.92 * var(--u));
+  }
+}
+
+.l-footer__nav-item--tickets {
+  top: calc(0 * var(--u));
+  left: calc(534 * var(--u));
+  width: calc(160 * var(--u));
+  height: calc(55 * var(--u));
+
+  @include sp {
+    top: calc(72 * var(--u));
+    left: calc(165 * var(--u));
+    width: calc(85.68 * var(--u));
+    height: calc(25.92 * var(--u));
+  }
+}
+
+.l-footer__sns {
+  position: absolute;
+  top: calc(44 * var(--u));
+  left: calc(1181 * var(--u));
+  width: calc(210 * var(--u));
+  height: calc(64 * var(--u));
+  margin: 0;
+
+  @include sp {
+    top: calc(208 * var(--u));
+    left: calc(24 * var(--u));
+    width: calc(130.2 * var(--u));
+    height: calc(39.68 * var(--u));
+  }
+}
+
+
+.l-footer__sns-link {
+  position: absolute;
+  top: 0;
+  width: 33.3333%;
+  height: 100%;
+}
+
+.l-footer__sns-link--1 {
+  left: 0;
+}
+
+.l-footer__sns-link--2 {
+  left: 33.3333%;
+}
+
+.l-footer__sns-link--3 {
+  left: 66.6667%;
+}
+
+.l-footer__sns-image {
+  position: absolute;
+  top: calc(-1.5 * var(--u));
+  left: calc(-1.5 * var(--u));
+  width: calc(100% + calc(3 * var(--u)));
+  height: auto;
+  max-width: none;
+
+  @include sp {
+    top: calc(-0.93 * var(--u));
+    left: calc(-0.92 * var(--u));
+    width: calc(100% + calc(1.85 * var(--u)));
+  }
+}
+
+.l-footer__meta--date {
+  position: absolute;
+  top: calc(181 * var(--u));
+  left: calc(337 * var(--u));
+  width: calc(284 * var(--u));
+  margin: 0;
+
+  @include sp {
+    top: calc(296.56 * var(--u));
+    left: calc(144.57 * var(--u));
+    width: calc(204.48 * var(--u));
+  }
+}
+
+.l-footer__meta--venue {
+  position: absolute;
+  top: calc(177 * var(--u));
+  left: calc(648 * var(--u));
+  width: calc(211 * var(--u));
+  margin: 0;
+
+  @include sp {
+    top: calc(323.56 * var(--u));
+    left: calc(144.55 * var(--u));
+    width: calc(151.92 * var(--u));
+  }
+}
+
+.l-footer__meta--copy {
+  position: absolute;
+  top: calc(181 * var(--u));
+  left: calc(882 * var(--u));
+  width: calc(203 * var(--u));
+  margin: 0;
+
+  @include sp {
+    top: calc(354.56 * var(--u));
+    left: calc(144.55 * var(--u));
+    width: calc(146.16 * var(--u));
+  }
+}

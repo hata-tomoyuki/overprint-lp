@@ -1,0 +1,87 @@
+// 03 LINEUP の出演者チップ（Figma: PC / Chip 439:146・SP / Chip 444:286）
+// 地色で文字色が決まる（ACID → 墨 / ULTRA → 生成り / PLUM → acid）。下に観客のシルエット画像が並ぶ。
+// PC の幅は「名前の幅 + 48px」（左右の余白で決まる）。SP は 157px 固定で、幅は一覧の側（p-lineup）で決める。
+
+@use "../global" as *;
+
+.c-chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  height: calc(84 * var(--u));
+  padding: calc(12 * var(--u)) calc(24 * var(--u)) 0;
+  // 枠線は Figma では枠（幅 × 高さ）の外側に 5px で描かれる（カンプで実測: PC・SP とも）ので、box-shadow で外へ描く。
+  // border だと枠の内側に食い込むうえ、端末のピクセルに丸められて、幅によって中身の位置が最大 1px ずれる
+  box-shadow: 0 0 0 calc(5 * var(--u)) $color-line-ink;
+
+  @include sp {
+    height: calc(72 * var(--u));
+  }
+}
+
+.c-chip--acid {
+  background-color: $color-ground-acid;
+  color: $color-text-ink;
+}
+
+// ULTRA / PLUM の名前は墨で縁取られている（Figma のコード出力には出ない。カンプ画像で実測: 文字の外側に PC 約 2px・SP 約 1.5px）。
+// text-stroke は線の中心が字の輪郭に乗るので、外側に出る幅の 2 倍を指定し、paint-order で線を字の下に回す。
+// text-stroke は子要素に継承されるので、地色の Modifier に書いて名前に効かせている
+.c-chip--ultra {
+  background-color: $color-ground-ultra;
+  color: $color-text-bone;
+  -webkit-text-stroke: calc(4 * var(--u)) $color-line-ink;
+  paint-order: stroke fill;
+
+  @include sp {
+    -webkit-text-stroke-width: calc(3 * var(--u));
+  }
+}
+
+.c-chip--plum {
+  background-color: $color-ground-plum;
+  color: $color-text-acid;
+  -webkit-text-stroke: calc(4 * var(--u)) $color-line-ink;
+  paint-order: stroke fill;
+
+  @include sp {
+    -webkit-text-stroke-width: calc(3 * var(--u));
+  }
+}
+
+// 出演者名（和文）。英字名は --en
+.c-chip__name {
+  @include text-display-act-jp;
+  white-space: nowrap;
+
+  // SP の Figma は名前の幅がチップいっぱい（157px）の中央揃え。左右の余白（24px）より外へはみ出るので、
+  // 幅を固定して flex-shrink を止める（align-items: center で左右均等にはみ出し、チップの中央に来る）
+  @include sp {
+    flex-shrink: 0;
+    width: calc(157 * var(--u));
+    text-align: center;
+  }
+}
+
+.c-chip__name--en {
+  @include text-display-act-en;
+}
+
+// 観客のシルエット（装飾）
+.c-chip__crowd {
+  position: absolute;
+  top: calc(47 * var(--u));
+  left: calc(3 * var(--u));
+  width: calc(100% - 6 * var(--u));
+  height: calc(34 * var(--u));
+  object-fit: cover;
+
+  // SP の Figma は画像を左端に揃えて、はみ出た右側を切っている
+  @include sp {
+    top: calc(36 * var(--u));
+    object-position: left center;
+  }
+}
