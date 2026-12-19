@@ -1,0 +1,153 @@
+// ローディング（カンプにない演出。ユーザー依頼 2026-12-19）。ファーストビューの画像が読み込まれるまで全面を覆う。
+// 表示中: 赤地の中央で、青と黄の輪が左下・右上から寄って重なり（版ズレ）、墨の細い輪が重なる。待つあいだは版ズレが少し揺れる。
+// 完了（js/main.js が .is-done を付ける）: 輪が消え、赤・黄・青の 3 枚の板が時間差で上へ抜ける。
+// JS が動かない環境では、HTML の <noscript> がこの要素を隠す。
+// ここだけ画面幅の単位（--u）を使わず、画面に対する大きさ（--loading-size）で書く。デザイン幅に合わせる部品ではないため。
+
+@use "../global" as *;
+
+.l-loading {
+  --loading-size: clamp(120px, 18vw, 240px);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: all;
+}
+
+.l-loading.is-hidden {
+  display: none;
+}
+
+// 3 枚の板。奥から ultra → acid → signal の順に重ね、完了時は手前（signal）から上へ抜ける
+.l-loading__plate {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.l-loading__plate--ultra {
+  background-color: $color-ground-ultra;
+}
+
+.l-loading__plate--acid {
+  background-color: $color-ground-acid;
+}
+
+.l-loading__plate--signal {
+  background-color: $color-ground-signal;
+}
+
+.l-loading.is-done .l-loading__plate {
+  transform: translateY(-100%);
+}
+
+.l-loading.is-done .l-loading__plate--signal {
+  transition-delay: 0.15s;
+}
+
+.l-loading.is-done .l-loading__plate--acid {
+  transition-delay: 0.25s;
+}
+
+.l-loading.is-done .l-loading__plate--ultra {
+  transition-delay: 0.35s;
+}
+
+// 輪（ファビコンと同じ形: 青・黄の太い輪を斜めにずらし、墨の細い輪を中央に）
+.l-loading__mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--loading-size);
+  height: var(--loading-size);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.25s ease;
+}
+
+.l-loading.is-done .l-loading__mark {
+  opacity: 0;
+}
+
+.l-loading__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: calc(var(--loading-size) * 40 / 64);
+  height: calc(var(--loading-size) * 40 / 64);
+  border-radius: 50%;
+}
+
+.l-loading__ring--ultra {
+  // 太さ 10/64。中心を (-5.5, +5.5)/64 ずらす
+  box-shadow: inset 0 0 0 calc(var(--loading-size) * 10 / 64) $color-ground-ultra;
+  transform: translate(calc(-50% - var(--loading-size) * 5.5 / 64), calc(-50% + var(--loading-size) * 5.5 / 64));
+  animation:
+    loading-ultra-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
+    loading-ultra-drift 1.6s ease-in-out 0.9s infinite alternate;
+}
+
+.l-loading__ring--acid {
+  box-shadow: inset 0 0 0 calc(var(--loading-size) * 10 / 64) $color-ground-acid;
+  transform: translate(calc(-50% + var(--loading-size) * 5.5 / 64), calc(-50% - var(--loading-size) * 5.5 / 64));
+  animation:
+    loading-acid-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
+    loading-acid-drift 1.6s ease-in-out 1s infinite alternate;
+}
+
+.l-loading__ring--ink {
+  box-shadow: inset 0 0 0 calc(var(--loading-size) * 4 / 64) $color-line-ink;
+  transform: translate(-50%, -50%);
+  animation: loading-ink-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+@keyframes loading-ultra-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(-50% - var(--loading-size) * 0.9), calc(-50% + var(--loading-size) * 0.9));
+  }
+}
+
+@keyframes loading-acid-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--loading-size) * 0.9), calc(-50% - var(--loading-size) * 0.9));
+  }
+}
+
+@keyframes loading-ink-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+
+// 待つあいだの揺れ（版ズレが少し広がって戻る）
+@keyframes loading-ultra-drift {
+  to {
+    transform: translate(calc(-50% - var(--loading-size) * 8 / 64), calc(-50% + var(--loading-size) * 8 / 64));
+  }
+}
+
+@keyframes loading-acid-drift {
+  to {
+    transform: translate(calc(-50% + var(--loading-size) * 8 / 64), calc(-50% - var(--loading-size) * 8 / 64));
+  }
+}
+
+// 動きを減らす設定: 輪は動かさず、板もすぐ消す
+@media (prefers-reduced-motion: reduce) {
+  .l-loading__ring {
+    animation: none;
+  }
+
+  .l-loading__plate {
+    transition: opacity 0.2s ease;
+  }
+
+  .l-loading.is-done .l-loading__plate {
+    opacity: 0;
+    transform: none;
+    transition-delay: 0s;
+  }
+}

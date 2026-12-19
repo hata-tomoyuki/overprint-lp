@@ -26,6 +26,18 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <!-- ローディング（カンプにない演出。ファーストビューの画像が読み込まれたら js/main.js が .is-done を付け、少し後に .is-hidden で外す） -->
+    <div class="l-loading" aria-hidden="true">
+      <span class="l-loading__plate l-loading__plate--ultra"></span>
+      <span class="l-loading__plate l-loading__plate--acid"></span>
+      <span class="l-loading__plate l-loading__plate--signal"></span>
+      <span class="l-loading__mark">
+        <span class="l-loading__ring l-loading__ring--ultra"></span>
+        <span class="l-loading__ring l-loading__ring--acid"></span>
+        <span class="l-loading__ring l-loading__ring--ink"></span>
+      </span>
+    </div>
+    <noscript><style>.l-loading { display: none; }</style></noscript>
     <!-- ヘッダー（Figma: 01 HERO 内のロゴ枠と罫線） -->
     <header class="l-header">
       <div class="l-header__inner">
